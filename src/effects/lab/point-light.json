@@ -1,0 +1,24 @@
+{
+ "apiVersion":1,"id":"sal.point-light","name":"点光源","description":"可移动点光源，按独立图层的透明轮廓模拟受光与随动投影。图层间距控制模拟纵深，光晕0隐藏发光点。","fragment":"point-light.frag","alpha":"preserve",
+ "parameters":[
+  {"key":"source_x","label":"光源 X","min":-2,"max":3,"step":0.0001,"default":0.3},
+  {"key":"source_y","label":"光源 Y","min":-2,"max":3,"step":0.0001,"default":0.25},
+  {"key":"range","label":"照明范围","min":0.1,"max":3,"step":0.01,"default":1.2},
+  {"key":"falloff","label":"距离衰减","min":0.1,"max":4,"step":0.01,"default":1.5},
+  {"key":"intensity","label":"灯光强度","min":0,"max":4,"step":0.01,"default":1.5},
+  {"key":"ambient","label":"环境亮度","min":0,"max":1,"step":0.01,"default":0.35},
+  {"key":"rim","label":"轮廓光强度","min":0,"max":2,"step":0.01,"default":0.5},
+  {"key":"glow","label":"光源光晕","min":0,"max":2,"step":0.01,"default":0.4},
+  {"key":"layer_gap","label":"图层间距","min":0,"max":1,"step":0.01,"default":0.18},
+  {"key":"shadow","label":"投影强度","min":0,"max":1,"step":0.01,"default":0.7},
+  {"key":"softness","label":"投影模糊程度","min":0,"max":64,"step":0.1,"default":8},
+  {"key":"opacity","label":"不透明度","min":0,"max":1,"step":0.01,"default":1},
+  {"key":"red","label":"灯光颜色 红","min":0,"max":1,"step":0.01,"default":1},
+  {"key":"green","label":"灯光颜色 绿","min":0,"max":1,"step":0.01,"default":0.9},
+  {"key":"blue","label":"灯光颜色 蓝","min":0,"max":1,"step":0.01,"default":0.72},
+  {"key":"rim_width","label":"轮廓光宽度（像素）","min":1,"max":36,"step":0.5,"default":12},
+  {"key":"rim_softness","label":"轮廓光柔和度","min":0,"max":1,"step":0.01,"default":0.5},
+  {"key":"shadow_enabled","label":"启用投影","min":0,"max":1,"step":1,"default":1,"boolean":true},
+  {"key":"rim_enabled","label":"启用轮廓光","min":0,"max":1,"step":1,"default":1,"boolean":true}
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "apiVersion": 1,
+  "id": "sal.halo-light",
+  "name": "光晕光源",
+  "description": "靠近画面边缘的柔和光源，从亮心向四周逐渐衰减。角度控制方向，距离将光心向画外移动，大小控制扩散范围。",
+  "fragment": "halo-light.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {"key":"mode","label":"混合模式","min":0,"max":2,"step":1,"default":0,"choiceLabels":["线性减淡（添加）","滤色","正常"]},
+    {"key":"red","label":"颜色 红","min":0,"max":1,"step":0.01,"default":1},
+    {"key":"green","label":"颜色 绿","min":0,"max":1,"step":0.01,"default":1},
+    {"key":"blue","label":"颜色 蓝","min":0,"max":1,"step":0.01,"default":1},
+    {"key":"size","label":"大小","min":0,"max":2,"step":0.01,"default":0.63},
+    {"key":"intensity","label":"强度","min":0,"max":1,"step":0.01,"default":0.13},
+    {"key":"angle","label":"角度（°）","min":-180,"max":180,"step":0.01,"default":106},
+    {"key":"distance","label":"距离","min":0,"max":2,"step":0.01,"default":0}
+  ]
+}

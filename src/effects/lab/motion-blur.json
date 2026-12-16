@@ -1,0 +1,12 @@
+{
+  "apiVersion": 2,
+  "history": "previous-output",
+  "id": "sal.motion-blur",
+  "name": "运动模糊",
+  "description": "连续帧反馈拖尾。开启“图片平移演示”并播放查看；静止图片不会凭空模糊。切图、回拨、调参或清空历史会重新开始。",
+  "fragment": "motion-blur.frag",
+  "alpha": "modify",
+  "parameters": [
+    { "key": "strength", "label": "拖尾强度", "min": 0, "max": 1, "default": 0.5, "step": 0.001 }
+  ]
+}

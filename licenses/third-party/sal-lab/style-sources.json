@@ -1,0 +1,233 @@
+[
+  {
+    "file": "swirl.json",
+    "fragment": "swirl.frag",
+    "name": "旋涡扭曲",
+    "id": "sal.swirl",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "bent-camera.json",
+    "fragment": "bent-camera.frag",
+    "name": "弯曲摄像头画面 A 版",
+    "id": "sal.bent-camera",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "drunk.json",
+    "fragment": "drunk.frag",
+    "name": "醉酒扭曲",
+    "id": "sal.drunk",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "fisheye-xy.json",
+    "fragment": "fisheye-xy.frag",
+    "name": "鱼眼变形",
+    "id": "sal.fisheye-xy",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "fisheye.json",
+    "fragment": "fisheye.frag",
+    "name": "鱼眼畸变",
+    "id": "sal.fisheye",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "heat-wave.json",
+    "fragment": "heat-wave.frag",
+    "name": "热浪扭曲",
+    "id": "sal.heat-wave",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "ripple.json",
+    "fragment": "ripple.frag",
+    "name": "涟漪",
+    "id": "sal.ripple",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "shake.json",
+    "fragment": "shake.frag",
+    "name": "画面抖动",
+    "id": "sal.shake",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "twist.json",
+    "fragment": "twist.frag",
+    "name": "扭转",
+    "id": "sal.twist",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "vcr.json",
+    "fragment": "vcr.frag",
+    "name": "录像故障",
+    "id": "sal.vcr",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "vhs.json",
+    "fragment": "vhs.frag",
+    "name": "VHS 录像带纹路",
+    "id": "sal.vhs",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "cartoon.json",
+    "fragment": "cartoon.frag",
+    "name": "卡通化",
+    "id": "sal.cartoon",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "preserve"
+  },
+  {
+    "file": "cell-shaded.json",
+    "fragment": "cell-shaded.frag",
+    "name": "动漫平涂",
+    "id": "sal.cell-shaded",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "preserve"
+  },
+  {
+    "file": "doodle.json",
+    "fragment": "doodle.frag",
+    "name": "涂鸦",
+    "id": "sal.doodle",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "drawings.json",
+    "fragment": "drawings.frag",
+    "name": "手绘素描",
+    "id": "sal.drawings",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "preserve"
+  },
+  {
+    "file": "glass.json",
+    "fragment": "glass.frag",
+    "name": "玻璃效果",
+    "id": "sal.glass",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "glitch-analog.json",
+    "fragment": "glitch-analog.frag",
+    "name": "模拟信号故障",
+    "id": "sal.glitch-analog",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "halftone.json",
+    "fragment": "halftone.frag",
+    "name": "半色调网点",
+    "id": "sal.halftone",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "preserve"
+  },
+  {
+    "file": "pixelation.json",
+    "fragment": "pixelation.frag",
+    "name": "像素化",
+    "id": "sal.pixelation",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  },
+  {
+    "file": "scan-lines.json",
+    "fragment": "scan-lines.frag",
+    "name": "屏幕横纹",
+    "id": "sal.scan-lines",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "preserve"
+  },
+  {
+    "file": "motion-blur.json",
+    "fragment": "motion-blur.frag",
+    "name": "运动模糊",
+    "id": "sal.motion-blur",
+    "license": "MIT",
+    "attribution": "Copyright (c) 2026 SAL Studio contributors",
+    "licenseSource": "SAL-filters-MIT.txt",
+    "implementation": "按 SAL 参数与采样接口独立编写",
+    "alpha": "modify"
+  }
+]

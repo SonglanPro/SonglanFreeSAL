@@ -1,0 +1,17 @@
+{
+ "apiVersion":1,"id":"sal.star-particles","name":"星芒闪光","description":"缓缓漂浮的四角星芒，带细长光线和明暗闪烁；支持透明画面。","fragment":"star-particles.frag","alpha":"modify",
+ "parameters":[
+  {"key":"count","label":"星芒数量","min":0,"max":128,"step":1,"default":36},
+  {"key":"size","label":"星芒大小（像素）","min":1,"max":512,"step":0.5,"default":28},
+  {"key":"speed","label":"飘动速度","min":0,"max":2,"step":0.01,"default":0.3},
+  {"key":"drift","label":"方向 X","min":-1,"max":1,"step":0.01,"default":0.15},
+  {"key":"directionY","label":"方向 Y","min":-1,"max":1,"step":0.01,"default":-1},
+  {"key":"twinkle","label":"闪烁幅度","min":0,"max":1,"step":0.01,"default":0.8},
+  {"key":"opacity","label":"不透明度","min":0,"max":1,"step":0.01,"default":0.85},
+  {"key":"seed","label":"分布种子","min":0,"max":1000,"step":1,"default":61},
+  {"key":"red","label":"星芒颜色 红","min":0,"max":1,"step":0.01,"default":1},
+  {"key":"green","label":"星芒颜色 绿","min":0,"max":1,"step":0.01,"default":0.9},
+  {"key":"blue","label":"星芒颜色 蓝","min":0,"max":1,"step":0.01,"default":0.6},
+  {"key":"blur","label":"粒子模糊（像素）","min":0,"max":64,"step":0.5,"default":0}
+ ]
+}

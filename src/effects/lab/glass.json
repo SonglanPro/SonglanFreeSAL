@@ -1,0 +1,58 @@
+{
+  "apiVersion": 1,
+  "id": "sal.glass",
+  "name": "玻璃效果",
+  "description": "周期单元阶梯折射、偏移反射及左右分界，不添加额外贴图。",
+  "fragment": "glass.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "amplitude",
+      "label": "折射幅度（像素）",
+      "min": 0,
+      "max": 30,
+      "default": 3,
+      "step": 0.01
+    },
+    {
+      "key": "width",
+      "label": "玻璃单元宽（像素）",
+      "min": 2,
+      "max": 256,
+      "default": 16,
+      "step": 1
+    },
+    {
+      "key": "height",
+      "label": "玻璃单元高（像素）",
+      "min": 2,
+      "max": 256,
+      "default": 16,
+      "step": 1
+    },
+    {
+      "key": "reflection",
+      "label": "反射偏移（像素）",
+      "min": 0,
+      "max": 30,
+      "default": 2,
+      "step": 0.01
+    },
+    {
+      "key": "split",
+      "label": "玻璃区域宽度",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "tint",
+      "label": "浅色染色",
+      "min": 0,
+      "max": 1,
+      "default": 0.08,
+      "step": 0.01
+    }
+  ]
+}

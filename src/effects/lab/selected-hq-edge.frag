@@ -1,0 +1,13 @@
+/*{"ISFVSN":"2","CREDIT":"SAL Filter Lab; algorithm sources in SELECTED-SOURCES.md","INPUTS":[{"NAME":"inputImage","TYPE":"image"},{"NAME":"amount","LABEL":"轮廓光强度","TYPE":"float","MIN":0,"MAX":3,"DEFAULT":0.8},{"NAME":"width","LABEL":"柔光宽度 像素","TYPE":"float","MIN":0.5,"MAX":32,"DEFAULT":8},{"NAME":"threshold","LABEL":"边缘阈值","TYPE":"float","MIN":0,"MAX":1,"DEFAULT":0.08},{"NAME":"lumaWeight","LABEL":"亮度边缘","TYPE":"float","MIN":0,"MAX":1,"DEFAULT":0.5},{"NAME":"red","LABEL":"光色 红","TYPE":"float","MIN":0,"MAX":1,"DEFAULT":0.25},{"NAME":"green","LABEL":"光色 绿","TYPE":"float","MIN":0,"MAX":1,"DEFAULT":0.6},{"NAME":"blue","LABEL":"光色 蓝","TYPE":"float","MIN":0,"MAX":1,"DEFAULT":1}],"PASSES":[{"TARGET":"edgeMask","FLOAT":true},{"TARGET":"edgeX","FLOAT":true},{"TARGET":"edgeY","FLOAT":true},{}]}*/
+
+vec3 linearize(vec3 c){return mix(c/12.92,pow(max((c+.055)/1.055,vec3(0)),vec3(2.4)),step(vec3(.04045),c));}
+vec3 displayEncode(vec3 c){return mix(c*12.92,1.055*pow(max(c,vec3(0)),vec3(1./2.4))-.055,step(vec3(.0031308),c));}
+float maskAt(vec2 uv){if(any(lessThan(uv,vec2(0)))||any(greaterThan(uv,vec2(1))))return 0.;vec4 c=IMG_NORM_PIXEL(inputImage,uv);return mix(c.a,dot(linearize(c.rgb),vec3(.2126,.7152,.0722))*c.a,lumaWeight);}
+void main(){vec2 uv=isf_FragNormCoord;
+ if(PASSINDEX==0){vec2 d=1./IMG_SIZE(inputImage);float a=maskAt(uv+vec2(-d.x,d.y)),b=maskAt(uv+vec2(0,d.y)),c=maskAt(uv+d),d0=maskAt(uv+vec2(-d.x,0)),f=maskAt(uv+vec2(d.x,0)),g=maskAt(uv-d),h=maskAt(uv+vec2(0,-d.y)),i=maskAt(uv+vec2(d.x,-d.y));float e=length(vec2(-a-2.*d0-g+c+2.*f+i,-g-2.*h-i+a+2.*b+c))*.25;e=smoothstep(threshold,threshold+.15,e);gl_FragColor=vec4(e);return;}
+ if(PASSINDEX==1||PASSINDEX==2){vec4 total=vec4(0);float weights=0.;for(int i=-8;i<=8;i++){float weight=exp(-.5*pow(float(i)/3.,2.));vec2 shift=PASSINDEX==1?vec2(float(i)*width/8./IMG_SIZE(inputImage).x,0):vec2(0,float(i)*width/8./IMG_SIZE(inputImage).y);vec2 p=uv+shift;vec4 c=vec4(0);if(all(greaterThanEqual(p,vec2(0)))&&all(lessThanEqual(p,vec2(1))))c=PASSINDEX==1?IMG_NORM_PIXEL(edgeMask,p):IMG_NORM_PIXEL(edgeX,p);total+=c*weight;weights+=weight;}gl_FragColor=total/weights;return;}
+ vec4 src=IMG_THIS_NORM_PIXEL(inputImage);float soft=IMG_NORM_PIXEL(edgeY,uv).r,thin=IMG_NORM_PIXEL(edgeMask,uv).r;
+ float energy=amount*(soft*.85+thin*.15),glowAlpha=1.-exp(-energy);float alpha=src.a+glowAlpha*(1.-src.a);
+ vec3 premul=linearize(src.rgb)*src.a+vec3(red,green,blue)*energy;
+ gl_FragColor=alpha>0.?vec4(displayEncode(premul/alpha),alpha):vec4(0);
+}

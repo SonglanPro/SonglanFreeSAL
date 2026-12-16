@@ -1,0 +1,90 @@
+{
+  "apiVersion": 1,
+  "id": "sal.color-mixer",
+  "name": "RGB通道混合",
+  "description": "线性RGB矩阵；保灰轴通过行和修正实现，不对零行和做除法。",
+  "fragment": "color-mixer.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {
+      "key": "rr",
+      "label": "输出红中的输入红",
+      "min": -2,
+      "max": 2,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "rg",
+      "label": "输出红中的输入绿",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "rb",
+      "label": "输出红中的输入蓝",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "gr",
+      "label": "输出绿中的输入红",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "gg",
+      "label": "输出绿中的输入绿",
+      "min": -2,
+      "max": 2,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "gb",
+      "label": "输出绿中的输入蓝",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "br",
+      "label": "输出蓝中的输入红",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "bg",
+      "label": "输出蓝中的输入绿",
+      "min": -2,
+      "max": 2,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "bb",
+      "label": "输出蓝中的输入蓝",
+      "min": -2,
+      "max": 2,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "preserveGray",
+      "label": "保持中性灰轴",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    }
+  ]
+}

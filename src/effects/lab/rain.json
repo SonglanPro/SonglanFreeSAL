@@ -1,0 +1,17 @@
+{
+ "apiVersion":1,"id":"sal.rain","name":"下雨","description":"细长雨丝随风飘落，远处轻淡，近处清晰。宽度、长度和模糊以 720 像素画高为基准，支持透明叠加。","fragment":"rain.frag","alpha":"modify",
+ "parameters":[
+  {"key":"count","label":"雨滴数量","min":0,"max":512,"step":1,"default":260},
+  {"key":"size","label":"雨滴宽度（像素）","min":0.3,"max":64,"step":0.1,"default":2.8},
+  {"key":"length","label":"雨线长度（像素）","min":2,"max":512,"step":1,"default":60},
+  {"key":"speed","label":"下落速度","min":0,"max":2,"step":0.01,"default":0.8},
+  {"key":"drift","label":"方向 X","min":-1,"max":1,"step":0.01,"default":0.15},
+  {"key":"directionY","label":"方向 Y","min":-1,"max":1,"step":0.01,"default":1},
+  {"key":"opacity","label":"不透明度","min":0,"max":1,"step":0.01,"default":0.55},
+  {"key":"seed","label":"分布种子","min":0,"max":1000,"step":1,"default":29},
+  {"key":"red","label":"雨滴颜色 红","min":0,"max":1,"step":0.01,"default":0.72},
+  {"key":"green","label":"雨滴颜色 绿","min":0,"max":1,"step":0.01,"default":0.83},
+  {"key":"blue","label":"雨滴颜色 蓝","min":0,"max":1,"step":0.01,"default":1},
+  {"key":"blur","label":"粒子模糊（像素）","min":0,"max":64,"step":0.5,"default":0}
+ ]
+}

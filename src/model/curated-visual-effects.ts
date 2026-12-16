@@ -1,0 +1,23 @@
+import type {LabDescriptor} from './lab-effects';
+import visual0 from '../effects/lab/curated-ascii.json';
+import visual1 from '../effects/lab/curated-emboss.json';
+import visual2 from '../effects/lab/curated-bevel.json';
+import visual3 from '../effects/lab/curated-reflection.json';
+import visual4 from '../effects/lab/curated-radial-blur.json';
+import visual5 from '../effects/lab/curated-zoom-blur.json';
+import visual6 from '../effects/lab/curated-tilt-shift.json';
+import visual7 from '../effects/lab/curated-shockwave.json';
+import visual8 from '../effects/lab/curated-old-film.json';
+import visual9 from '../effects/lab/curated-bulge-pinch.json';
+import visual10 from '../effects/lab/curated-hex-pixelate.json';
+import visual11 from '../effects/lab/curated-kaleido.json';
+import visual12 from '../effects/lab/curated-outline.json';
+import visual13 from '../effects/lab/curated-crosshatch.json';
+import visual14 from '../effects/lab/curated-color-halftone.json';
+import visual15 from '../effects/lab/curated-ink.json';
+import visual16 from '../effects/lab/curated-mirror.json';
+import visual17 from '../effects/lab/curated-perspective.json';
+import visual18 from '../effects/lab/curated-frei-chen.json';
+import visual19 from '../effects/lab/curated-simplex-noise.json';
+
+export const CURATED_VISUAL_DESCRIPTORS:readonly LabDescriptor[]=[visual0,visual1,visual2,visual3,visual4,visual5,visual6,visual7,visual8,visual9,visual10,visual11,visual12,visual13,visual14,visual15,visual16,visual17,visual18,visual19] as readonly LabDescriptor[];

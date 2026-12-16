@@ -1,0 +1,74 @@
+{
+  "apiVersion": 1,
+  "id": "sal.shine",
+  "name": "扫光",
+  "description": "程序生成的彩色光带随时间扫过画面；不使用原版额外亮度贴图。",
+  "fragment": "shine.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {
+      "key": "position",
+      "label": "光带位置",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "speed",
+      "label": "速度（周期/秒）",
+      "min": -2,
+      "max": 2,
+      "default": 0.2,
+      "step": 0.01
+    },
+    {
+      "key": "width",
+      "label": "光带宽度",
+      "min": 0.01,
+      "max": 1,
+      "default": 0.18,
+      "step": 0.01
+    },
+    {
+      "key": "angle",
+      "label": "光带法线角度（度）",
+      "min": -180,
+      "max": 180,
+      "default": -20,
+      "step": 1
+    },
+    {
+      "key": "intensity",
+      "label": "加光强度",
+      "min": 0,
+      "max": 3,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "red",
+      "label": "光色红（线性）",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "green",
+      "label": "光色绿（线性）",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "blue",
+      "label": "光色蓝（线性）",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    }
+  ]
+}

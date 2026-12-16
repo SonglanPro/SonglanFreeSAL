@@ -1,0 +1,42 @@
+{
+  "apiVersion": 1,
+  "id": "sal.drunk",
+  "name": "醉酒扭曲",
+  "description": "四个斜向重影伴随时间呼吸，亮度筛选后叠加辉光。",
+  "fragment": "drunk.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "distance",
+      "label": "重影距离（像素）",
+      "min": 0,
+      "max": 64,
+      "default": 6,
+      "step": 0.5
+    },
+    {
+      "key": "glow",
+      "label": "重影辉光",
+      "min": 0,
+      "max": 2,
+      "default": 0.6,
+      "step": 0.01
+    },
+    {
+      "key": "threshold",
+      "label": "亮度门槛",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "step": 0.01
+    },
+    {
+      "key": "speed",
+      "label": "呼吸速度",
+      "min": 0,
+      "max": 10,
+      "default": 1,
+      "step": 0.01
+    }
+  ]
+}

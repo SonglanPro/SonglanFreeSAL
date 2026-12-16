@@ -1,0 +1,34 @@
+{
+  "apiVersion": 1,
+  "id": "sal.color-highlight",
+  "name": "柔和高光压缩",
+  "description": "阈值以上的连续有理柔肩；按线性亮度比例压缩，默认关闭。",
+  "fragment": "color-highlight.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {
+      "key": "threshold",
+      "label": "高光压缩起点（线性）",
+      "min": 0.1,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "shoulder",
+      "label": "肩部保留范围",
+      "min": 0.01,
+      "max": 16,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "amount",
+      "label": "高光压缩强度",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "step": 0.01
+    }
+  ]
+}

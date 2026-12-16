@@ -1,0 +1,272 @@
+[
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/ascii/AsciiFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/ascii/AsciiFilter.ts",
+    "sha256": "152cf3ea96c8af2fe9360240623031618e2e1d125df08db799c21ed2e5e25dd2"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/ascii/ascii.frag",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/ascii/ascii.frag",
+    "sha256": "5973d12827269c2174b0385b66cb6e62a26bba35063b1ec3bac1e1cadbf4152a"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/emboss/EmbossFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/emboss/EmbossFilter.ts",
+    "sha256": "bc92cb4bc5c6b0f8c999e662a7dbbeb59981cbb5c25d1aff66a6e6ce26575e90"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/emboss/emboss.frag",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/emboss/emboss.frag",
+    "sha256": "be106996a58fbe512a010eab4c5b4400c5e370a67f4b2a4a6505cc0ebb62dca3"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/bevel/BevelFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/bevel/BevelFilter.ts",
+    "sha256": "66c0c0963d659fad7d6de5fa5f52c73d41587aa173eb554cd8477f99a0883150"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/bevel/bevel.frag",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/bevel/bevel.frag",
+    "sha256": "faed4ccedf239638102f8970bb2bae4608c786c4e88340ab73540d47f6ffdf7f"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/reflection/ReflectionFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/reflection/ReflectionFilter.ts",
+    "sha256": "7fd010551b571d0c627e52d9414add493f67b51541bef2d4237c9424ee107516"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/reflection/reflection.frag",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/reflection/reflection.frag",
+    "sha256": "ac29e6e154474a4c6b09063d8da7d5adeb205350b8631551b312ded3156e57d6"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/radial-blur/RadialBlurFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/radial-blur/RadialBlurFilter.ts",
+    "sha256": "8b8bb81ea9199da4496b2a51958f12df0e5fa0de247f948ff794718724e1f4d2"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/radial-blur/radial-blur.frag",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/radial-blur/radial-blur.frag",
+    "sha256": "9008a9849f4a3ebd58388c13e64b7cc609fcb204f84e7d051e9eec9d5a774d09"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/zoom-blur/ZoomBlurFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/zoom-blur/ZoomBlurFilter.ts",
+    "sha256": "b91e5a0738d382806db9ed36100bdd9a80beb3ef780422711a03f825b056316c"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/zoom-blur/zoom-blur.frag",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/zoom-blur/zoom-blur.frag",
+    "sha256": "57f5fb2b6f9d8b38345c7e90137762df236f670f55ba790a063cb642e96221c2"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/tilt-shift/TiltShiftFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/tilt-shift/TiltShiftFilter.ts",
+    "sha256": "19854f9b10d8275fb7b18e1a01b50e44cbcd7e3a21d35ebc0f8c29731b2059b8"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/shockwave/ShockwaveFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/shockwave/ShockwaveFilter.ts",
+    "sha256": "110da6b0c0d34bb1efc9717b574a433bb927d6960397c0f200d3a65500504872"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/shockwave/shockwave.frag",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/shockwave/shockwave.frag",
+    "sha256": "3bc88ad21c9ead258011ace7f10e2ba00d1c63be2881279a54f96fddea6d8fc9"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/old-film/OldFilmFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/old-film/OldFilmFilter.ts",
+    "sha256": "d66332788d86b14c0b51019a1c1696a02331a0a6d41bb28df7ae67e62558e4f0"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/old-film/old-film.frag",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/old-film/old-film.frag",
+    "sha256": "a5c39192c97593d0a1216719fffe56f8310b95f6f44dae27cd5eb99a6b86907f"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/bulge-pinch/BulgePinchFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/bulge-pinch/BulgePinchFilter.ts",
+    "sha256": "73578793b6cb5c733a17f75f4f41cc044607215efc9217ed3047f89cab92e4e7"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/bulge-pinch/bulge-pinch.frag",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/bulge-pinch/bulge-pinch.frag",
+    "sha256": "0350e279d9456eed6ce5351e75668d7379f2777ad1d5e9d8401ad442079f6fce"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/tilt-shift/tilt-shift.frag",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/tilt-shift/tilt-shift.frag",
+    "sha256": "5c00bdf1e390a5ad2cb4a693956898465c5824b27cc680cabb801f91033113c6"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "src/tilt-shift/TiltShiftAxisFilter.ts",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/tilt-shift/TiltShiftAxisFilter.ts",
+    "sha256": "95447b61da9b3ff2f5af271b6f7e6085010b577266907946a0098d65769c66b4"
+  },
+  {
+    "repository": "evanw/glfx.js",
+    "commit": "86ae72acfffcd50774507eb7b69887ba2493dc35",
+    "path": "src/filters/fun/hexagonalpixelate.js",
+    "url": "https://raw.githubusercontent.com/evanw/glfx.js/86ae72acfffcd50774507eb7b69887ba2493dc35/src/filters/fun/hexagonalpixelate.js",
+    "sha256": "d503bb62427ada40c8870fb8687adea82723a914b679117c47034a8961ab3b01"
+  },
+  {
+    "repository": "pixijs/filters",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/LICENSE",
+    "file": "licenses\\third-party\\curated-shaders\\visual\\pixi-filters-LICENSE.txt",
+    "sha256": "d554721b2cd409d9bc075d743bb34f960e05ba55de1818a62fa60caf21ca6188"
+  },
+  {
+    "repository": "evanw/glfx.js",
+    "commit": "86ae72acfffcd50774507eb7b69887ba2493dc35",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/evanw/glfx.js/86ae72acfffcd50774507eb7b69887ba2493dc35/LICENSE",
+    "file": "licenses\\third-party\\curated-shaders\\visual\\glfx-LICENSE.txt",
+    "sha256": "223d9247d30f9d8f842cca7de8e2454d104edb435674305ef3df473bae17d44b"
+  },
+  {
+    "repository": "mrdoob/three.js",
+    "commit": "c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/mrdoob/three.js/c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594/LICENSE",
+    "file": "licenses\\third-party\\curated-shaders\\visual\\three-LICENSE.txt",
+    "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  {
+    "repository": "mrdoob/three.js",
+    "commit": "c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594",
+    "path": "examples/jsm/shaders/KaleidoShader.js",
+    "url": "https://github.com/mrdoob/three.js/blob/c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594/examples/jsm/shaders/KaleidoShader.js",
+    "sha256": "dfc1431e2e6b328c724c614a997e3496e9db027c0685f8a228f5b9003e65a81a"
+  },
+  {
+    "path": "src/outline/OutlineFilter.ts",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "sha256": "919fe9f20794b280cdb7d622f39fb0cac6c9f1ae76b2d41d0e753fffaec2596d",
+    "repository": "pixijs/filters",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/outline/OutlineFilter.ts"
+  },
+  {
+    "path": "src/outline/outline.frag",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "sha256": "f3d190474064759d80953b3996d3a857b773e58707f0d7f0cdd27d878027455d",
+    "repository": "pixijs/filters",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/outline/outline.frag"
+  },
+  {
+    "path": "src/cross-hatch/CrossHatchFilter.ts",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "sha256": "06bf862a34fa4fda8e5f74a441afc0ad80389a4fe6b5cfad90b8a8e75817d0d9",
+    "repository": "pixijs/filters",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/cross-hatch/CrossHatchFilter.ts"
+  },
+  {
+    "path": "src/cross-hatch/crosshatch.frag",
+    "commit": "e9d1ca987864f121680bb0d7e9612c05b37748de",
+    "sha256": "85799698146244e4c11fbf798c003ae1f56c7f4406274aa83989b278e1735ad5",
+    "repository": "pixijs/filters",
+    "url": "https://raw.githubusercontent.com/pixijs/filters/e9d1ca987864f121680bb0d7e9612c05b37748de/src/cross-hatch/crosshatch.frag"
+  },
+  {
+    "path": "src/filters/fun/colorhalftone.js",
+    "commit": "86ae72acfffcd50774507eb7b69887ba2493dc35",
+    "sha256": "5a303037f2ffe4c88a6e70534245702f293ca408bcf4040c6f46d6771cd2e5ed",
+    "repository": "evanw/glfx.js",
+    "url": "https://raw.githubusercontent.com/evanw/glfx.js/86ae72acfffcd50774507eb7b69887ba2493dc35/src/filters/fun/colorhalftone.js"
+  },
+  {
+    "path": "src/filters/fun/ink.js",
+    "commit": "86ae72acfffcd50774507eb7b69887ba2493dc35",
+    "sha256": "3b3d0a2368b9802b9bd4f5596836d17e410eb5bc69fa51e9bfb29e0276561813",
+    "repository": "evanw/glfx.js",
+    "url": "https://raw.githubusercontent.com/evanw/glfx.js/86ae72acfffcd50774507eb7b69887ba2493dc35/src/filters/fun/ink.js"
+  },
+  {
+    "path": "src/filters/warp/perspective.js",
+    "commit": "86ae72acfffcd50774507eb7b69887ba2493dc35",
+    "sha256": "84014e684fa4662f12bd975e38f9c3309fd88c84894c583c5a27e6381e101297",
+    "repository": "evanw/glfx.js",
+    "url": "https://raw.githubusercontent.com/evanw/glfx.js/86ae72acfffcd50774507eb7b69887ba2493dc35/src/filters/warp/perspective.js"
+  },
+  {
+    "path": "src/filters/warp/matrixwarp.js",
+    "commit": "86ae72acfffcd50774507eb7b69887ba2493dc35",
+    "sha256": "d288cf5941acaa5f5ab534c9bf72ab389d29636e1e528e980b5b1c982ff88055",
+    "repository": "evanw/glfx.js",
+    "url": "https://raw.githubusercontent.com/evanw/glfx.js/86ae72acfffcd50774507eb7b69887ba2493dc35/src/filters/warp/matrixwarp.js"
+  },
+  {
+    "path": "examples/jsm/shaders/MirrorShader.js",
+    "commit": "c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594",
+    "sha256": "4d8002c804b34d135a54e773bf1808d813b67fc8b1eb688d87907293b1e1404a",
+    "repository": "mrdoob/three.js",
+    "url": "https://raw.githubusercontent.com/mrdoob/three.js/c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594/examples/jsm/shaders/MirrorShader.js"
+  },
+  {
+    "path": "examples/jsm/shaders/FreiChenShader.js",
+    "commit": "c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594",
+    "sha256": "5b17d604dc9861f8a424ea07a89c225989e0c922bf2f7a083065fa19b3a8f355",
+    "repository": "mrdoob/three.js",
+    "url": "https://raw.githubusercontent.com/mrdoob/three.js/c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594/examples/jsm/shaders/FreiChenShader.js"
+  },
+  {
+    "path": "src/noise3D.glsl",
+    "commit": "6abed1e77ed1e18b181627c35f688eb30c9fe75e",
+    "sha256": "bf18982b8edd25218b5096cba6f7838a0508416be51acd1fd88d0ba8acb5169e",
+    "repository": "ashima/webgl-noise",
+    "url": "https://raw.githubusercontent.com/ashima/webgl-noise/6abed1e77ed1e18b181627c35f688eb30c9fe75e/src/noise3D.glsl"
+  },
+  {
+    "path": "LICENSE",
+    "commit": "6abed1e77ed1e18b181627c35f688eb30c9fe75e",
+    "sha256": "bdafce1bb01517c9ae6c4f3620c01340790b5e9d039ae9e356347d1174250916",
+    "repository": "ashima/webgl-noise",
+    "url": "https://raw.githubusercontent.com/ashima/webgl-noise/6abed1e77ed1e18b181627c35f688eb30c9fe75e/LICENSE",
+    "file": "licenses\\third-party\\curated-shaders\\visual\\ashima-LICENSE.txt"
+  }
+]

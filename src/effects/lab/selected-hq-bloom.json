@@ -1,0 +1,404 @@
+{
+  "apiVersion": 3,
+  "id": "selected.hq-bloom",
+  "name": "精细多尺度光晕",
+  "description": "线性阈值与软膝、五层光晕；半径、强度、饱和度、颜色、不透明度、形态与颜色选择可调。",
+  "fragment": "selected-hq-bloom.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "intensity",
+      "label": "强度",
+      "min": 0,
+      "max": 10,
+      "default": 1,
+      "step": 0.001
+    },
+    {
+      "key": "threshold",
+      "label": "阈值",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 0.001
+    },
+    {
+      "key": "smoothing",
+      "label": "阈值平滑",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.001
+    },
+    {
+      "key": "scatter",
+      "label": "半径",
+      "min": 0,
+      "max": 6,
+      "default": 3,
+      "step": 0.001
+    },
+    {
+      "key": "glowColorEnabled",
+      "label": "自定义发光颜色",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "step": 1,
+      "boolean": true
+    },
+    {
+      "key": "glowColor.r",
+      "label": "颜色 R",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.001
+    },
+    {
+      "key": "glowColor.g",
+      "label": "颜色 G",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.001
+    },
+    {
+      "key": "glowColor.b",
+      "label": "颜色 B",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.001
+    },
+    {
+      "key": "filterColorEnabled",
+      "label": "启用颜色选择",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "step": 1,
+      "boolean": true
+    },
+    {
+      "key": "filterColor.r",
+      "label": "选择颜色 R",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.001
+    },
+    {
+      "key": "filterColor.g",
+      "label": "选择颜色 G",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.001
+    },
+    {
+      "key": "filterColor.b",
+      "label": "选择颜色 B",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.001
+    },
+    {
+      "key": "saturation",
+      "label": "饱和度",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "opacity",
+      "label": "不透明度",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "filterColorHueRange",
+      "label": "色相范围（±°）",
+      "min": 0,
+      "max": 180,
+      "default": 30,
+      "step": 1
+    }
+  ],
+  "native": {
+    "format": "isf",
+    "inputs": [
+      {
+        "NAME": "inputImage",
+        "TYPE": "image"
+      },
+      {
+        "NAME": "intensity",
+        "LABEL": "强度",
+        "TYPE": "float",
+        "DEFAULT": 1,
+        "MIN": 0,
+        "MAX": 10
+      },
+      {
+        "NAME": "threshold",
+        "LABEL": "阈值",
+        "TYPE": "float",
+        "DEFAULT": 1,
+        "MIN": 0,
+        "MAX": 2
+      },
+      {
+        "NAME": "smoothing",
+        "LABEL": "阈值平滑",
+        "TYPE": "float",
+        "DEFAULT": 0.5,
+        "MIN": 0,
+        "MAX": 1
+      },
+      {
+        "NAME": "scatter",
+        "LABEL": "半径",
+        "TYPE": "float",
+        "DEFAULT": 3,
+        "MIN": 0,
+        "MAX": 6
+      },
+      {
+        "NAME": "glowColorEnabled",
+        "LABEL": "自定义发光颜色",
+        "TYPE": "bool",
+        "DEFAULT": false
+      },
+      {
+        "NAME": "glowColorR",
+        "LABEL": "颜色 R",
+        "TYPE": "float",
+        "DEFAULT": 1,
+        "MIN": 0,
+        "MAX": 1
+      },
+      {
+        "NAME": "glowColorG",
+        "LABEL": "颜色 G",
+        "TYPE": "float",
+        "DEFAULT": 1,
+        "MIN": 0,
+        "MAX": 1
+      },
+      {
+        "NAME": "glowColorB",
+        "LABEL": "颜色 B",
+        "TYPE": "float",
+        "DEFAULT": 1,
+        "MIN": 0,
+        "MAX": 1
+      },
+      {
+        "NAME": "filterColorEnabled",
+        "LABEL": "启用颜色选择",
+        "TYPE": "bool",
+        "DEFAULT": false
+      },
+      {
+        "NAME": "filterColorR",
+        "LABEL": "选择颜色 R",
+        "TYPE": "float",
+        "DEFAULT": 1,
+        "MIN": 0,
+        "MAX": 1
+      },
+      {
+        "NAME": "filterColorG",
+        "LABEL": "选择颜色 G",
+        "TYPE": "float",
+        "DEFAULT": 1,
+        "MIN": 0,
+        "MAX": 1
+      },
+      {
+        "NAME": "filterColorB",
+        "LABEL": "选择颜色 B",
+        "TYPE": "float",
+        "DEFAULT": 1,
+        "MIN": 0,
+        "MAX": 1
+      },
+      {
+        "NAME": "saturation",
+        "LABEL": "饱和度",
+        "TYPE": "float",
+        "DEFAULT": 0,
+        "MIN": -1,
+        "MAX": 1
+      },
+      {
+        "NAME": "opacity",
+        "LABEL": "不透明度",
+        "TYPE": "float",
+        "DEFAULT": 1,
+        "MIN": 0,
+        "MAX": 1
+      },
+      {
+        "NAME": "filterColorHueRange",
+        "LABEL": "色相范围（±°）",
+        "TYPE": "float",
+        "DEFAULT": 30,
+        "MIN": 0,
+        "MAX": 180
+      }
+    ],
+    "passes": [
+      {
+        "TARGET": "bright",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "down0",
+        "WIDTH": "max(1,floor($WIDTH/2+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/2+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "down1",
+        "WIDTH": "max(1,floor($WIDTH/4+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/4+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "down2",
+        "WIDTH": "max(1,floor($WIDTH/8+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/8+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "down3",
+        "WIDTH": "max(1,floor($WIDTH/16+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/16+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "down4",
+        "WIDTH": "max(1,floor($WIDTH/32+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/32+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "down5",
+        "WIDTH": "max(1,floor($WIDTH/64+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/64+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "down6",
+        "WIDTH": "max(1,floor($WIDTH/128+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/128+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "down7",
+        "WIDTH": "max(1,floor($WIDTH/256+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/256+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "up6",
+        "WIDTH": "max(1,floor($WIDTH/128+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/128+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "up5",
+        "WIDTH": "max(1,floor($WIDTH/64+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/64+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "up4",
+        "WIDTH": "max(1,floor($WIDTH/32+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/32+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "up3",
+        "WIDTH": "max(1,floor($WIDTH/16+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/16+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "up2",
+        "WIDTH": "max(1,floor($WIDTH/8+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/8+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "up1",
+        "WIDTH": "max(1,floor($WIDTH/4+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/4+0.5))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "up0",
+        "WIDTH": "max(1,floor($WIDTH/2+0.5))",
+        "HEIGHT": "max(1,floor($HEIGHT/2+0.5))",
+        "FLOAT": true
+      },
+      {}
+    ],
+    "imported": {},
+    "bindings": {
+      "intensity": [
+        "intensity"
+      ],
+      "threshold": [
+        "threshold"
+      ],
+      "smoothing": [
+        "smoothing"
+      ],
+      "scatter": [
+        "scatter"
+      ],
+      "glowColorEnabled": [
+        "glowColorEnabled"
+      ],
+      "glowColorR": [
+        "glowColor.r"
+      ],
+      "glowColorG": [
+        "glowColor.g"
+      ],
+      "glowColorB": [
+        "glowColor.b"
+      ],
+      "filterColorEnabled": [
+        "filterColorEnabled"
+      ],
+      "filterColorR": [
+        "filterColor.r"
+      ],
+      "filterColorG": [
+        "filterColor.g"
+      ],
+      "filterColorB": [
+        "filterColor.b"
+      ],
+      "saturation": [
+        "saturation"
+      ],
+      "opacity": [
+        "opacity"
+      ],
+      "filterColorHueRange": [
+        "filterColorHueRange"
+      ]
+    },
+    "credit": "Modified from pmndrs/postprocessing (Zlib), eight-level bloom with alpha-aware composition",
+    "source": "https://github.com/pmndrs/postprocessing"
+  }
+}

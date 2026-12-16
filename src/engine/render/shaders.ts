@@ -1,0 +1,95 @@
+import {colorCorrectionFragment} from './color-correction';
+export const displayEncoding=`
+vec3 fitSdrColor(vec3 rgb){
+ float low=min(rgb.r,min(rgb.g,rgb.b));
+ float high=max(rgb.r,max(rgb.g,rgb.b));
+ if(low>=0.&&high<=1.)return rgb;
+ float y=max(dot(rgb,vec3(.2126,.7152,.0722)),0.);
+ if(low<0.){
+  rgb=y+(rgb-y)*(y/max(y-low,1e-6));
+  high=max(rgb.r,max(rgb.g,rgb.b));
+ }
+ if(high<=1.)return max(rgb,vec3(0.));
+ // Keep hue and give out-of-range chroma a shoulder toward white.
+ float edgeLuma=y/high;
+ float room=max(1.-edgeLuma,0.);
+ float scale=room/(room+(high-1.)*edgeLuma);
+ return clamp(1.-(1.-rgb/high)*scale,0.,1.);
+}
+vec3 encode(vec3 c){c=fitSdrColor(c);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(vec3(.0031308),c));}`;
+export const vertex=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`;
+export const overallDiffusionFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform sampler2D softened;uniform float contrast;uniform float brightness;uniform float opacity;uniform float concentration;
+void main(){
+ vec4 base=texture2D(image,vUv),soft=texture2D(softened,vUv);
+ if(concentration<1.)soft=mix(base,soft,concentration);
+ vec3 rgb=soft.a>.00001?soft.rgb/soft.a:vec3(0.);
+ if(contrast!=0.||brightness!=0.)rgb=(rgb-.5)*(1.+contrast)+.5+brightness;
+ float luma=dot(rgb,vec3(.2126,.7152,.0722));
+ if(luma>0.){
+  float height=1.-vUv.y;
+  float exposure=.22*(1.-smoothstep(0.,.54,height))-.35*smoothstep(.46,1.,height);
+  if(exposure>0.)exposure*=1.-smoothstep(.54,.99,luma);
+  float gain=exp2(exposure),peak=max(rgb.r,max(rgb.g,rgb.b));
+  rgb*=min(gain,max(1.,1./peak));
+ }
+ gl_FragColor=mix(base,vec4(rgb*soft.a,soft.a),opacity);
+}`;
+export const sharpenFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform vec2 texel;uniform float strength;uniform float premult;
+vec4 sampleAt(vec2 uv){vec4 c=texture2D(image,uv);if(premult>.5)c.rgb=c.a>.00001?c.rgb/c.a:vec3(0.);return c;}
+vec4 weighted(vec2 uv){vec4 c=sampleAt(uv);return vec4(c.rgb*c.a,c.a);}
+void main(){vec4 c=sampleAt(vUv);vec3 rgb=c.rgb;if(c.a>.00001){vec4 n=weighted(vUv+vec2(texel.x,0.))+weighted(vUv-vec2(texel.x,0.))+weighted(vUv+vec2(0.,texel.y))+weighted(vUv-vec2(0.,texel.y));if(n.a>.00001)rgb=max(vec3(0.),rgb+(rgb-n.rgb/n.a)*strength);}gl_FragColor=vec4(rgb*(premult>.5?c.a:1.),c.a);}`;
+export const copyFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform float flipY;uniform float display;uniform float premult;${displayEncoding}void main(){vec2 uv=vUv;if(flipY>.5)uv.y=1.-uv.y;vec4 c=texture2D(image,uv);if(display>.5){vec3 rgb=premult>.5?(c.a>.00001?c.rgb/c.a:vec3(0.)):c.rgb;c.rgb=encode(rgb);}else if(premult>1.5)c.rgb=c.a>.00001?c.rgb/c.a:vec3(0.);gl_FragColor=c;}`;
+export const actionOutputFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform float opacity;uniform float premult;void main(){vec4 c=texture2D(image,vUv);c.a*=opacity;if(premult>.5)c.rgb*=opacity;gl_FragColor=c;}`;
+// Video uploads use RGBA8 in Three; ordinary sRGB images use SRGB8_ALPHA8.
+// Only video samples need this shader EOTF. Alpha remains linear and unchanged.
+const videoTransfer=`uniform float decodeVideo;vec4 linearVideo(vec4 c){if(decodeVideo>.5)c.rgb=mix(c.rgb/12.92,pow((c.rgb+.055)/1.055,vec3(2.4)),step(vec3(.04045),c.rgb));return c;}`;
+const sourceCrop=`uniform vec4 crop;vec4 cropSource(vec4 c,vec2 uv){if(any(greaterThan(crop,vec4(0.)))&&(crop.x+crop.z>=1.||crop.y+crop.w>=1.||uv.x<crop.x||uv.y<crop.y||uv.x>1.-crop.z||uv.y>1.-crop.w))return vec4(0.);return c;}`;
+export const sourceFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform vec2 fit;uniform float time;uniform int pattern;uniform vec4 solid;uniform float sourceFlipY;${videoTransfer}${sourceCrop}void main(){vec2 uv=(vUv-.5)/fit+.5;vec4 c=texture2D(image,sourceFlipY>.5?vec2(uv.x,1.-uv.y):uv);c=linearVideo(c);if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))c=vec4(0.);if(pattern==1)c=solid;if(pattern==2){float a=0.;for(int i=0;i<32;i++){float n=float(i);vec2 p=vec2(fract(sin(n*127.1)*43758.5453),fract(n*.271+time*(.015+fract(n*.7)*.02)));float d=length((vUv-p)*vec2(1.777,1.));a+=.25*exp(-d*d*15000.);}c=vec4(.5,.3,1.,min(.7,a));}if(pattern==3){float edge=min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y));c=vec4(.3,.15,.8,.18*exp(-edge*35.));}gl_FragColor=cropSource(c,uv);}`;
+const atmosphereTone=`float atmosphereLuma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}float atmosphereHighlight(float l){return smoothstep(.04,.6,l);}`;
+// Premultiply source texels before averaging; highlights are total minus shadows.
+export const atmosphereStatisticsFragment=`precision highp float;uniform sampler2D image;uniform float first;uniform float shadows;${atmosphereTone}vec4 sampleAt(ivec2 p){if(any(greaterThanEqual(p,textureSize(image,0))))return vec4(0.);vec4 c=texelFetch(image,p,0);if(first<.5)return c;vec3 rgb=max(c.rgb,vec3(0.));float weight=c.a*(shadows>.5?1.-atmosphereHighlight(atmosphereLuma(rgb)):1.);return vec4(rgb*weight,weight);}void main(){ivec2 p=ivec2(gl_FragCoord.xy)*2;gl_FragColor=(sampleAt(p)+sampleAt(p+ivec2(1,0))+sampleAt(p+ivec2(0,1))+sampleAt(p+ivec2(1,1)))*.25;}`;
+export const atmosphereProjectionVertex=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+// Weight source texels before interpolation, so transparent RGB cannot tint the light.
+export const atmosphereProjectionFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform float alphaOnly;
+vec4 sampleAt(ivec2 p){ivec2 size=textureSize(image,0);vec4 c=texelFetch(image,clamp(p,ivec2(0),size-1),0);return vec4(alphaOnly>.5?vec3(0.):max(c.rgb,vec3(0.))*c.a,c.a);}
+void main(){vec2 p=vUv*vec2(textureSize(image,0))-.5,f=fract(p);ivec2 i=ivec2(floor(p));gl_FragColor=mix(mix(sampleAt(i),sampleAt(i+ivec2(1,0)),f.x),mix(sampleAt(i+ivec2(0,1)),sampleAt(i+ivec2(1,1)),f.x),f.y);}`;
+export const atmosphereBlurFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform vec2 stepUv;uniform float radius;
+void main(){vec4 sum=vec4(0.);float total=0.,sigma=max(radius*.5,.5);for(int i=-32;i<=32;i++){float x=float(i);if(abs(x)>ceil(radius))continue;float weight=exp(-.5*x*x/(sigma*sigma));sum+=texture2D(image,clamp(vUv+stepUv*x,vec2(0.),vec2(1.)))*weight;total+=weight;}gl_FragColor=sum/total;}`;
+export const overallBlurFragment=atmosphereBlurFragment.replace('stepUv*x','stepUv*x*min(radius,1.)');
+export const atmosphereWrapFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform sampler2D environment;uniform sampler2D blurredAlpha;uniform mat4 localToClip;uniform float strength;
+void main(){vec4 c=texture2D(image,vUv),clip=localToClip*vec4(vUv-.5,0.,1.);vec2 uv=clip.xy/max(clip.w,.000001)*.5+.5;
+if(c.a>0.&&clip.w>0.&&all(greaterThanEqual(uv,vec2(0.)))&&all(lessThanEqual(uv,vec2(1.)))){vec4 light=texture2D(environment,uv);if(light.a>0.){float edge=clamp((c.a-texture2D(blurredAlpha,uv).a)*2./c.a,0.,1.);c.rgb=mix(c.rgb,light.rgb/light.a,.6*edge*strength*clamp(light.a,0.,1.));}}gl_FragColor=c;}`;
+export const lightingFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform sampler2D ambient;uniform sampler2D ambientShadow;uniform float exposure;uniform float saturation;uniform float hue;uniform float atmosphere;uniform float colorBlend;uniform float brightness;${atmosphereTone}
+vec3 hueRotate(vec3 c,float a){vec3 axis=normalize(vec3(1.));float co=cos(a),si=sin(a);return c*co+cross(axis,c)*si+axis*dot(axis,c)*(1.-co);}
+vec3 atmosphereChroma(vec3 c){float peak=max(c.r,max(c.g,c.b));vec3 tint=peak>0.?c/peak:vec3(0.);return tint-vec3(atmosphereLuma(tint));}
+void main(){vec4 c=texture2D(image,vUv);vec3 rgb=hueRotate(c.rgb,hue);float l=atmosphereLuma(rgb);rgb=mix(vec3(l),rgb,saturation)*exp2(exposure);
+if(atmosphere>0.){vec4 total=texture2D(ambient,vec2(.5));if(total.a>0.){vec3 light=total.rgb/total.a;
+if(colorBlend>0.){vec4 shadow=texture2D(ambientShadow,vec2(.5)),highlight=max(total-shadow,vec4(0.));vec3 dark=shadow.a>0.?shadow.rgb/shadow.a:light,bright=highlight.a>0.?highlight.rgb/highlight.a:light;
+rgb=max(rgb,vec3(0.));float y=atmosphereLuma(rgb);vec3 delta=y*mix(atmosphereChroma(dark),atmosphereChroma(bright),atmosphereHighlight(y));
+// Fade the tint before the highlight reaches the gamut boundary.
+float peak=max(rgb.r,max(rgb.g,rgb.b));
+float limit=1.-smoothstep(.70,1.,peak);
+for(int i=0;i<3;i++){
+ if(delta[i]<0.)limit=min(limit,rgb[i]/-delta[i]);
+ if(delta[i]>0.)limit=min(limit,max(1.-rgb[i],0.)/delta[i]);
+}
+rgb+=delta*limit*colorBlend*atmosphere;
+}rgb*=mix(1.,clamp(sqrt(atmosphereLuma(light)/.18),.2,2.5),brightness*atmosphere);}}
+gl_FragColor=vec4(max(rgb,vec3(0.)),c.a);}`;
+export const blendFragment=`precision highp float;varying vec2 vUv;uniform sampler2D back;uniform sampler2D front;uniform int mode;uniform float opacity;vec3 blend(vec3 b,vec3 s){if(mode==1)return min(b,s);if(mode==2)return b*s;if(mode==3)return max(b,s);if(mode==4)return b+s-b*s;if(mode==5)return mix(2.*b*s,1.-2.*(1.-b)*(1.-s),step(vec3(.5),b));if(mode==6){vec3 d=mix(((16.*b-12.)*b+4.)*b,sqrt(max(b,vec3(0.))),step(vec3(.25),b));return mix(b-(1.-2.*s)*b*(1.-b),b+(2.*s-1.)*(d-b),step(vec3(.5),s));}if(mode==7)return mix(2.*b*s,1.-2.*(1.-b)*(1.-s),step(vec3(.5),s));if(mode==8)return mix(min(vec3(1.),b/max(vec3(.000001),1.-s)),vec3(1.),step(vec3(1.),s));if(mode==9)return (1.-min(vec3(1.),(1.-b)/max(s,vec3(.000001))))*step(vec3(.000001),s);if(mode==10)return abs(b-s);if(mode==11)return b+s-2.*b*s;if(mode==12)return min(vec3(1.),b+s);if(mode==13)return max(vec3(0.),b-s);return s;}void main(){vec4 b=texture2D(back,vUv),s=texture2D(front,vUv);s.a*=opacity;vec3 cb=b.a>.000001?b.rgb/b.a:vec3(0.);gl_FragColor=vec4((1.-s.a)*b.rgb+(1.-b.a)*s.a*s.rgb+b.a*s.a*blend(cb,s.rgb),s.a+b.a*(1.-s.a));}`;
+export const effectFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform sampler2D blurred;uniform sampler2D depthMap;uniform vec2 texel;uniform int kind;uniform float amount;uniform float speed;uniform float frequency;uniform float pixelSize;uniform float time;uniform float premult;uniform float focusDistance;uniform float cocScale;uniform float lensStrength;uniform float nearPlane;uniform float farPlane;uniform vec2 offset;uniform float shadowHard;uniform vec3 shadowColor;uniform float shadowOpacity;uniform float exposure;uniform float saturation;uniform float hue;uniform float tintEnabled;uniform vec3 tintColor;${colorCorrectionFragment}vec4 sampleAt(vec2 uv){vec4 c=texture2D(image,uv);if(premult>.5)c.rgb=c.a>.00001?c.rgb/c.a:vec3(0.);return c;}float random(float n){return fract(sin(n)*43758.5453);}void main(){vec4 c=sampleAt(vUv),r=c;vec2 uv=vUv;if(kind==1){vec2 origin=uv-offset*texel;float a=0.;if(all(greaterThanEqual(origin,vec2(0.)))&&all(lessThanEqual(origin,vec2(1.)))){a=texture2D(blurred,origin).a;if(shadowHard>.5)a=a>0.?1.:0.;}float behind=a*amount*shadowOpacity*(1.-c.a),alpha=c.a+behind;r=vec4((c.rgb*c.a+shadowColor*behind)/max(alpha,.00001),alpha);}else if(kind==2){float l=dot(c.rgb,vec3(.2126,.7152,.0722));vec3 rgb=mix(vec3(l),c.rgb,saturation)*exp2(exposure);float a=hue*.0174533;vec3 ax=normalize(vec3(1.));r.rgb=rgb*cos(a)+cross(ax,rgb)*sin(a)+ax*dot(ax,rgb)*(1.-cos(a));if(correctionActive>.5)r.rgb=applyColorCorrection(r.rgb);if(tintEnabled>.5)r.rgb*=tintColor;}else if(kind==4){float z=texture2D(depthMap,uv).r;float d=(2.*nearPlane*farPlane)/(farPlane+nearPlane-(z*2.-1.)*(farPlane-nearPlane));float coc=min(24.,abs(1.-focusDistance/max(d,.001))*cocScale);if(coc>.5&&amount>0.){vec4 sum=texture2D(image,uv);float total=1.;for(int i=0;i<32;i++){float n=float(i)+.5;float radius=sqrt(n/32.)*coc;float angle=n*2.39996323;vec2 sampleUv=uv+vec2(cos(angle),sin(angle))*radius*texel;float sz=texture2D(depthMap,sampleUv).r;float sd=(2.*nearPlane*farPlane)/(farPlane+nearPlane-(sz*2.-1.)*(farPlane-nearPlane));float sc=min(24.,abs(1.-focusDistance/max(sd,.001))*cocScale);float weight=sd<d-max(1.,d*.01)?smoothstep(radius-1.,radius+1.,sc):1.;sum+=texture2D(image,sampleUv)*weight;total+=weight;}vec4 b=sum/total;if(premult>.5)b.rgb=b.a>.00001?b.rgb/b.a:vec3(0.);r=mix(c,b,amount);}}else if(kind==5){vec2 d=(uv-.5)*amount*.035;r.r=sampleAt(uv+d).r;r.b=sampleAt(uv-d).b;}else if(kind==6){float t=floor(time*max(speed,.01)*12.);float line=floor(uv.y*28.);float gate=step(.83,random(line+t*19.));vec2 off=vec2((random(line+t)-.5)*amount*.18*gate,0.);r=sampleAt(uv+off);r.r=sampleAt(uv+off+vec2(amount*.008,0.)).r;}else if(kind==7){uv.x+=sin(uv.y*18.+time*speed)*amount*.025;r=sampleAt(uv);}else if(kind==8){vec2 q=(uv-.5)*2.;uv=.5+q*(1.+dot(q,q)*amount*.06)*.5;r=sampleAt(uv);r.rgb*=1.-amount*(.12+.12*sin(vUv.y*max(frequency,1.)*6.283));if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))r=vec4(0.);}else if(kind==9){vec2 size=texel*pixelSize;r=mix(c,sampleAt((floor(uv/size)+.5)*size),amount);}else if(kind==10){vec2 size=texel*pixelSize;vec2 p=fract(uv/size)-.5;float l=dot(c.rgb,vec3(.2126,.7152,.0722));float dotMask=1.-smoothstep(sqrt(max(l,0.))*.5-.04,sqrt(max(l,0.))*.5+.04,length(p));r.rgb=mix(c.rgb,vec3(dotMask),amount);}else if(kind==11){float d=length((uv-.5)*vec2(1.4,1.));r.rgb*=1.-smoothstep(.2,.8,d)*amount;}else if(kind==12&&amount>0.&&lensStrength>0.){float aspect=texel.y/texel.x;vec2 p=(uv-.5)*2.;float r2=dot(p*vec2(aspect,1.),p*vec2(aspect,1.))/(aspect*aspect+1.);float k=.25*amount*lensStrength;r=sampleAt((uv-.5)*(1.+k*r2)/(1.+k)+.5);}gl_FragColor=vec4(max(r.rgb,vec3(0.))*(premult>.5?r.a:1.),r.a);}`;
+export const maskFragment=`precision highp float;varying vec2 vUv;uniform sampler2D original;uniform sampler2D processed;uniform sampler2D source;uniform sampler2D distanceMap;uniform int kind;uniform int shape;uniform mat3 coordinate;uniform vec2 texel;uniform vec4 weights;uniform float threshold;uniform float softness;uniform float feather;uniform float strength;uniform float invert;uniform float cropAlpha;uniform float premult;uniform float straightMix;uniform float sides;uniform float corners;uniform vec3 keyColor;uniform float useDistance;uniform vec4 formula;float sdBox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}void main(){vec3 mapped=coordinate*vec3(vUv,1.);vec2 uv=mapped.xy/mapped.z;vec2 p=(uv-.5)*2.;float m=1.;if(kind==1){float d=sdBox(p,vec2(.8),corners*.5);if(shape==1)d=length(p)-.8;if(shape==2||shape==3){float a=atan(p.y,p.x),n=max(3.,sides);float r=shape==3?mix(.4,.8,step(.5,fract((a/6.283+.5)*n))):.8;d=cos(floor(.5+a/(6.283/n))*(6.283/n)-a)*length(p)-r;}if(shape==4){vec2 q=p*1.3;float a=q.x*q.x+q.y*q.y-1.;d=(a*a*a-q.x*q.x*q.y*q.y*q.y)*.3;}if(shape==5){float a=atan(p.y,p.x)*formula.x*.25;float radius=.8*pow(max(.00001,pow(abs(cos(a)),formula.z)+pow(abs(sin(a)),formula.w)),-1./max(.01,formula.y));d=length(p)-radius;}float f=max(.001,feather*max(texel.x,texel.y)*2.);m=1.-smoothstep(-f,0.,d);}else if(kind==2){vec4 s=texture2D(source,uv);m=dot(s,weights);m=softness>0.?smoothstep(threshold-softness*.5,threshold+softness*.5,m):step(threshold,m);if(useDistance>.5){vec4 nearest=texture2D(distanceMap,uv);m*=nearest.z>.5?clamp(length((uv-nearest.xy)/texel)/max(feather,.001),0.,1.):1.;}}else if(kind==3)m=uv.x;else if(kind==4){vec3 c=texture2D(original,uv).rgb;m=smoothstep(threshold,threshold+max(.001,softness),distance(c,keyColor));}if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))m=0.;m=mix(m,1.-m,invert);m=clamp(m*strength,0.,1.);vec4 a=texture2D(original,vUv),b=texture2D(processed,vUv);if(cropAlpha>.5){b.a*=m;if(premult>.5)b.rgb*=m;gl_FragColor=b;}else if(straightMix>.5&&premult<.5){a.rgb*=a.a;b.rgb*=b.a;vec4 c=mix(a,b,m);c.rgb=c.a>0.?c.rgb/c.a:vec3(0.);gl_FragColor=c;}else gl_FragColor=mix(a,b,m);}`;
+export const outlineExpandFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform vec2 stepUv;uniform float coverage;
+float alphaAt(vec2 uv){return any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.)))?0.:texture2D(image,uv).a;}
+void main(){float center=alphaAt(vUv),expanded=max(center,max(alphaAt(vUv-stepUv),alphaAt(vUv+stepUv)));gl_FragColor=vec4(0.,0.,0.,mix(center,expanded,coverage));}`;
+export const outlineFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform sampler2D dilated;uniform float amount;uniform float premult;uniform vec3 color;
+// Resolve the expanded contour with a single-pixel antialias transition instead of retaining its accumulated soft edge.
+void main(){vec4 source=texture2D(image,vUv);float coverage=texture2D(dilated,vUv).a;coverage=clamp((coverage-.5)/max(fwidth(coverage),.0001)+.5,0.,1.);float outlineAlpha=coverage*amount*(1.-source.a);float alpha=source.a+outlineAlpha;vec3 rgb=(premult>.5?source.rgb:source.rgb*source.a)+color*outlineAlpha;gl_FragColor=vec4(premult>.5?rgb:(alpha>0.?rgb/alpha:vec3(0.)),alpha);}`;
+export const seedFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;void main(){float a=texture2D(image,vUv).a;gl_FragColor=a<=.00001?vec4(vUv,1.,1.):vec4(0.);}`;
+export const jumpFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform vec2 texel;uniform float stepSize;void main(){vec4 best=texture2D(image,vUv);float dist=best.z>.5?length((vUv-best.xy)/texel):1.e9;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 uv=vUv+vec2(float(x),float(y))*texel*stepSize;if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))continue;vec4 s=texture2D(image,uv);float d=length((vUv-s.xy)/texel);if(s.z>.5&&d<dist){best=s;dist=d;}}gl_FragColor=best;}`;
+
+export const historyFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform sampler2D previous;uniform float decay;void main(){float a=max(texture2D(image,vUv).a,texture2D(previous,vUv).a*decay);gl_FragColor=vec4(a,a,a,a);}`;
+
+export const transitionFragment=`precision highp float;varying vec2 vUv;uniform sampler2D previous;uniform sampler2D incoming;uniform float progress;void main(){float p=progress*progress*(3.-2.*progress);float m=1.-smoothstep(p*1.08-.04,p*1.08+.0,vUv.x);if(progress<=0.)m=0.;if(progress>=1.)m=1.;gl_FragColor=mix(texture2D(previous,vUv),texture2D(incoming,vUv),m);}`;
+
+export const mediaFragment=`precision highp float;varying vec2 vUv;uniform sampler2D image;uniform vec2 fit;uniform int inKind;uniform int outKind;uniform float inProgress;uniform float outProgress;${videoTransfer}${sourceCrop}float ease(float x){return x*x*(3.-2.*x);}void main(){float a=ease(clamp(inProgress,0.,1.)),b=ease(clamp(outProgress,0.,1.));vec2 uv=vUv;float scale=1.;if(inKind==2){scale*=.8+.2*a;uv.y-=(1.-a)*.2;}if(outKind==2){scale*=.8+.2*b;uv.y+=(1.-b)*.2;}uv=(uv-.5)/scale+.5;vec2 source=(uv-.5)/fit+.5;vec4 c=linearVideo(texture2D(image,source));if(any(lessThan(source,vec2(0.)))||any(greaterThan(source,vec2(1.))))c=vec4(0.);if(inKind==1||inKind==2)c.a*=a;if(outKind==1||outKind==2)c.a*=b;if(inKind==3)c.a*=1.-smoothstep(a*1.02-.02,a*1.02,uv.x);if(outKind==3)c.a*=1.-smoothstep(b*1.02-.02,b*1.02,1.-uv.x);gl_FragColor=cropSource(c,source);}`;

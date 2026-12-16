@@ -1,0 +1,58 @@
+{
+  "apiVersion": 1,
+  "id": "sal.curated-kaleido",
+  "name": "万花筒",
+  "description": "等比极坐标扇区反射，支持瓣数、旋转、中心与缩放。",
+  "fragment": "curated-kaleido.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "sides",
+      "label": "扇区数量",
+      "min": 1,
+      "max": 16,
+      "default": 6,
+      "step": 1
+    },
+    {
+      "key": "angle",
+      "label": "旋转（度）",
+      "min": -180,
+      "max": 180,
+      "default": 0,
+      "step": 1
+    },
+    {
+      "key": "centerx",
+      "label": "中心 X",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "centery",
+      "label": "中心 Y（向上）",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "zoom",
+      "label": "采样缩放",
+      "min": 0.25,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "amount",
+      "label": "效果量",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    }
+  ]
+}

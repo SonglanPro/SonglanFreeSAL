@@ -1,0 +1,90 @@
+{
+  "apiVersion": 1,
+  "id": "sal.color-cdl",
+  "name": "ASC CDL三色校正",
+  "description": "linear/no-clamp SOP与饱和度；负值绕过非整数幂，保留HDR。",
+  "fragment": "color-cdl.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {
+      "key": "slopeR",
+      "label": "斜率 红",
+      "min": 0,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "slopeG",
+      "label": "斜率 绿",
+      "min": 0,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "slopeB",
+      "label": "斜率 蓝",
+      "min": 0,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "offsetR",
+      "label": "偏移 红",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "offsetG",
+      "label": "偏移 绿",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "offsetB",
+      "label": "偏移 蓝",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "powerR",
+      "label": "幂 红",
+      "min": 0.25,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "powerG",
+      "label": "幂 绿",
+      "min": 0.25,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "powerB",
+      "label": "幂 蓝",
+      "min": 0.25,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "saturation",
+      "label": "饱和度",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 0.01
+    }
+  ]
+}

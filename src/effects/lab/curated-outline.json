@@ -1,0 +1,66 @@
+{
+  "apiVersion": 1,
+  "id": "sal.curated-outline",
+  "name": "Alpha 硬边描边",
+  "description": "圆周采样真实透明轮廓，描边颜色、宽度及仅轮廓模式可调。",
+  "fragment": "curated-outline.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "width",
+      "label": "描边宽（像素）",
+      "min": 0,
+      "max": 32,
+      "default": 3,
+      "step": 0.25
+    },
+    {
+      "key": "samples",
+      "label": "圆周采样数",
+      "min": 8,
+      "max": 64,
+      "default": 32,
+      "step": 1
+    },
+    {
+      "key": "opacity",
+      "label": "描边不透明度",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "red",
+      "label": "描边红",
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "step": 0.01
+    },
+    {
+      "key": "green",
+      "label": "描边绿",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "step": 0.01
+    },
+    {
+      "key": "blue",
+      "label": "描边蓝",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "knockout",
+      "label": "仅显示外轮廓",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "step": 1
+    }
+  ]
+}

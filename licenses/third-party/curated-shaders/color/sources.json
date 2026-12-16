@@ -1,0 +1,28 @@
+[
+  {
+    "name": "OKLab MIT",
+    "url": "https://raw.githubusercontent.com/bottosson/bottosson.github.io/7561fbab5c8b982020ed212aebb0b8620c44b228/misc/License.txt",
+    "file": "licenses/third-party/curated-shaders/color/OKLAB-MIT.txt",
+    "bytes": 1055,
+    "sha256": "3929a10fc5ae2932be781b4c076fb806b62ccab45a6991c0ebc151d06e8c5888"
+  },
+  {
+    "name": "OKLab article",
+    "url": "https://raw.githubusercontent.com/bottosson/bottosson.github.io/7561fbab5c8b982020ed212aebb0b8620c44b228/posts/oklab/index.html",
+    "bytes": 207451,
+    "sha256": "763738fd931b6d3feea3d91b61db5d40028758c3e228d11748f6b00ad1df7cf7"
+  },
+  {
+    "name": "OCIO BSD",
+    "url": "https://raw.githubusercontent.com/AcademySoftwareFoundation/OpenColorIO/6918fad3f5d22ac3ef2397c754bf4268c2b58dd0/LICENSE",
+    "file": "licenses/third-party/curated-shaders/color/OPENCOLORIO-BSD-3-CLAUSE.txt",
+    "bytes": 1485,
+    "sha256": "82a40c52065ee968aa62015735e84378ac11425db7a233e6a2dcd2c83fc24276"
+  },
+  {
+    "name": "OCIO CDL CPU",
+    "url": "https://raw.githubusercontent.com/AcademySoftwareFoundation/OpenColorIO/6918fad3f5d22ac3ef2397c754bf4268c2b58dd0/src/OpenColorIO/ops/cdl/CDLOpCPU.cpp",
+    "bytes": 13765,
+    "sha256": "44deec76ffd7600cf5b8500de805d9fc344381b24fe83be8d047de1531c1265a"
+  }
+]

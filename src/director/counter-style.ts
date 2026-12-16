@@ -1,0 +1,6 @@
+export type CounterStyle={fontFamily:string;fontSize:number;color:string;outline:boolean;outlineSize:number;outlineColor:string;glow:boolean;glowRadius:number;glowColor:string;glowOpacity:number;shadow:boolean;shadowBlur:number;shadowX:number;shadowY:number;shadowColor:string;shadowOpacity:number};
+export const defaultCounterStyle=():CounterStyle=>({fontFamily:'微软雅黑',fontSize:36,color:'#ffffff',outline:true,outlineSize:2,outlineColor:'#000000',glow:false,glowRadius:8,glowColor:'#ffffff',glowOpacity:70,shadow:false,shadowBlur:6,shadowX:4,shadowY:4,shadowColor:'#000000',shadowOpacity:70});
+export function validCounterStyle(value:unknown):value is CounterStyle{
+ if(!value||typeof value!=='object')return false;const s=value as CounterStyle;
+ return typeof s.fontFamily==='string'&&!!s.fontFamily.trim()&&s.fontFamily.length<=256&&['outline','glow','shadow'].every(key=>typeof s[key as 'outline']==='boolean')&&['color','outlineColor','glowColor','shadowColor'].every(key=>/^#[0-9a-f]{6}$/i.test(s[key as 'color']))&&Object.entries({fontSize:[12,256],outlineSize:[1,20],glowRadius:[1,40],glowOpacity:[0,100],shadowBlur:[0,40],shadowX:[-80,80],shadowY:[-80,80],shadowOpacity:[0,100]}).every(([key,[min,max]])=>{const n=s[key as 'fontSize'];return Number.isInteger(n)&&n>=min&&n<=max;});
+}

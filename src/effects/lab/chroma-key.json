@@ -1,0 +1,20 @@
+{
+  "apiVersion": 1,
+  "id": "sal.chroma-key",
+  "name": "色度键",
+  "description": "按幕布颜色抠图，或切换到亮度键，按画面亮度抠除暗部或亮部。",
+  "fragment": "chroma-key.frag",
+  "alpha": "modify",
+  "parameters": [
+    { "key": "mode", "label": "抠图模式", "min": 0, "max": 1, "default": 0, "step": 1, "choiceLabels": ["色度键", "亮度键"] },
+    { "key": "color.r", "label": "幕布颜色 R", "min": 0, "max": 1, "default": 0, "step": 0.01 },
+    { "key": "color.g", "label": "幕布颜色 G", "min": 0, "max": 1, "default": 1, "step": 0.01 },
+    { "key": "color.b", "label": "幕布颜色 B", "min": 0, "max": 1, "default": 0, "step": 0.01 },
+    { "key": "similarity", "label": "相似度", "min": 0, "max": 1, "default": 0.4, "step": 0.01 },
+    { "key": "smoothness", "label": "平滑度", "min": 0, "max": 1, "default": 0.08, "step": 0.01 },
+    { "key": "spill", "label": "溢色抑制", "min": 0, "max": 1, "default": 0.1, "step": 0.01 },
+    { "key": "luma_remove", "label": "抠除范围", "min": 0, "max": 1, "default": 0, "step": 1, "choiceLabels": ["暗部", "亮部"] },
+    { "key": "luma_threshold", "label": "亮度阈值", "min": 0, "max": 1, "default": 0.2, "step": 0.01 },
+    { "key": "luma_smoothness", "label": "平滑度", "min": 0, "max": 1, "default": 0.08, "step": 0.01 }
+  ]
+}

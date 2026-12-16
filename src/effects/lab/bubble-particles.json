@@ -1,0 +1,16 @@
+{
+ "apiVersion":1,"id":"sal.bubble-particles","name":"漂浮气泡","description":"漂浮气泡，支持颜色、大小、漂移、暂停和独立虚实控制。","fragment":"bubble-particles.frag","alpha":"modify",
+ "parameters":[
+  {"key":"count","label":"粒子数量","min":0,"max":128,"step":1,"default":24},
+  {"key":"size","label":"粒子大小（像素）","min":1,"max":512,"step":0.5,"default":48},
+  {"key":"speed","label":"运动速度","min":0,"max":2,"step":0.01,"default":0.35},
+  {"key":"drift","label":"方向 X","min":-1,"max":1,"step":0.01,"default":0.15},
+  {"key":"directionY","label":"方向 Y","min":-1,"max":1,"step":0.01,"default":-1},
+  {"key":"opacity","label":"不透明度","min":0,"max":1,"step":0.01,"default":0.8},
+  {"key":"seed","label":"分布种子","min":0,"max":1000,"step":1,"default":119},
+  {"key":"red","label":"粒子颜色 red","min":0,"max":1,"step":0.01,"default":0.72},
+  {"key":"green","label":"粒子颜色 green","min":0,"max":1,"step":0.01,"default":0.9},
+  {"key":"blue","label":"粒子颜色 blue","min":0,"max":1,"step":0.01,"default":1.0},
+  {"key":"blur","label":"粒子模糊（像素）","min":0,"max":64,"step":0.5,"default":0}
+ ]
+}

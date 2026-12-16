@@ -1,0 +1,285 @@
+{
+  "apiVersion": 3,
+  "id": "sal.selected-hq-auto",
+  "name": "精细自动色彩调整",
+  "description": "全图透明度加权log亮度、受限灰世界白平衡和指数时间适应；不是取中心点代替整图统计。",
+  "fragment": "selected-hq-auto.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "autoStrength",
+      "label": "自动校正强度",
+      "min": 0,
+      "max": 1,
+      "default": 0.8,
+      "step": 0.01
+    },
+    {
+      "key": "whiteBalance",
+      "label": "自动白平衡",
+      "min": 0,
+      "max": 1,
+      "default": 0.35,
+      "step": 0.01
+    },
+    {
+      "key": "target",
+      "label": "目标线性灰度",
+      "min": 0.04,
+      "max": 0.5,
+      "default": 0.18,
+      "step": 0.001
+    },
+    {
+      "key": "limitEV",
+      "label": "曝光增益限制 EV",
+      "min": 0,
+      "max": 6,
+      "default": 2,
+      "step": 0.01
+    },
+    {
+      "key": "adaptation",
+      "label": "明暗适应速度",
+      "min": 0.1,
+      "max": 10,
+      "default": 2,
+      "step": 0.01
+    }
+  ],
+  "native": {
+    "format": "isf",
+    "inputs": [
+      {
+        "NAME": "inputImage",
+        "TYPE": "image"
+      },
+      {
+        "NAME": "autoStrength",
+        "LABEL": "自动校正强度",
+        "TYPE": "float",
+        "MIN": 0,
+        "MAX": 1,
+        "DEFAULT": 0.8
+      },
+      {
+        "NAME": "whiteBalance",
+        "LABEL": "自动白平衡",
+        "TYPE": "float",
+        "MIN": 0,
+        "MAX": 1,
+        "DEFAULT": 0.35
+      },
+      {
+        "NAME": "target",
+        "LABEL": "目标线性灰度",
+        "TYPE": "float",
+        "MIN": 0.04,
+        "MAX": 0.5,
+        "DEFAULT": 0.18
+      },
+      {
+        "NAME": "limitEV",
+        "LABEL": "曝光增益限制 EV",
+        "TYPE": "float",
+        "MIN": 0,
+        "MAX": 6,
+        "DEFAULT": 2
+      },
+      {
+        "NAME": "adaptation",
+        "LABEL": "明暗适应速度",
+        "TYPE": "float",
+        "MIN": 0.1,
+        "MAX": 10,
+        "DEFAULT": 2
+      }
+    ],
+    "passes": [
+      {
+        "TARGET": "statLog0",
+        "WIDTH": "max(1,ceil($WIDTH/2))",
+        "HEIGHT": "max(1,ceil($HEIGHT/2))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog1",
+        "WIDTH": "max(1,ceil($WIDTH/4))",
+        "HEIGHT": "max(1,ceil($HEIGHT/4))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog2",
+        "WIDTH": "max(1,ceil($WIDTH/8))",
+        "HEIGHT": "max(1,ceil($HEIGHT/8))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog3",
+        "WIDTH": "max(1,ceil($WIDTH/16))",
+        "HEIGHT": "max(1,ceil($HEIGHT/16))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog4",
+        "WIDTH": "max(1,ceil($WIDTH/32))",
+        "HEIGHT": "max(1,ceil($HEIGHT/32))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog5",
+        "WIDTH": "max(1,ceil($WIDTH/64))",
+        "HEIGHT": "max(1,ceil($HEIGHT/64))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog6",
+        "WIDTH": "max(1,ceil($WIDTH/128))",
+        "HEIGHT": "max(1,ceil($HEIGHT/128))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog7",
+        "WIDTH": "max(1,ceil($WIDTH/256))",
+        "HEIGHT": "max(1,ceil($HEIGHT/256))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog8",
+        "WIDTH": "max(1,ceil($WIDTH/512))",
+        "HEIGHT": "max(1,ceil($HEIGHT/512))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog9",
+        "WIDTH": "max(1,ceil($WIDTH/1024))",
+        "HEIGHT": "max(1,ceil($HEIGHT/1024))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog10",
+        "WIDTH": "max(1,ceil($WIDTH/2048))",
+        "HEIGHT": "max(1,ceil($HEIGHT/2048))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog11",
+        "WIDTH": "max(1,ceil($WIDTH/4096))",
+        "HEIGHT": "max(1,ceil($HEIGHT/4096))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statLog12",
+        "WIDTH": "max(1,ceil($WIDTH/8192))",
+        "HEIGHT": "max(1,ceil($HEIGHT/8192))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB0",
+        "WIDTH": "max(1,ceil($WIDTH/2))",
+        "HEIGHT": "max(1,ceil($HEIGHT/2))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB1",
+        "WIDTH": "max(1,ceil($WIDTH/4))",
+        "HEIGHT": "max(1,ceil($HEIGHT/4))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB2",
+        "WIDTH": "max(1,ceil($WIDTH/8))",
+        "HEIGHT": "max(1,ceil($HEIGHT/8))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB3",
+        "WIDTH": "max(1,ceil($WIDTH/16))",
+        "HEIGHT": "max(1,ceil($HEIGHT/16))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB4",
+        "WIDTH": "max(1,ceil($WIDTH/32))",
+        "HEIGHT": "max(1,ceil($HEIGHT/32))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB5",
+        "WIDTH": "max(1,ceil($WIDTH/64))",
+        "HEIGHT": "max(1,ceil($HEIGHT/64))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB6",
+        "WIDTH": "max(1,ceil($WIDTH/128))",
+        "HEIGHT": "max(1,ceil($HEIGHT/128))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB7",
+        "WIDTH": "max(1,ceil($WIDTH/256))",
+        "HEIGHT": "max(1,ceil($HEIGHT/256))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB8",
+        "WIDTH": "max(1,ceil($WIDTH/512))",
+        "HEIGHT": "max(1,ceil($HEIGHT/512))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB9",
+        "WIDTH": "max(1,ceil($WIDTH/1024))",
+        "HEIGHT": "max(1,ceil($HEIGHT/1024))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB10",
+        "WIDTH": "max(1,ceil($WIDTH/2048))",
+        "HEIGHT": "max(1,ceil($HEIGHT/2048))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB11",
+        "WIDTH": "max(1,ceil($WIDTH/4096))",
+        "HEIGHT": "max(1,ceil($HEIGHT/4096))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "statRGB12",
+        "WIDTH": "max(1,ceil($WIDTH/8192))",
+        "HEIGHT": "max(1,ceil($HEIGHT/8192))",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "adaptedGains",
+        "WIDTH": "1",
+        "HEIGHT": "1",
+        "FLOAT": true,
+        "PERSISTENT": true
+      },
+      {}
+    ],
+    "imported": {},
+    "bindings": {
+      "autoStrength": [
+        "autoStrength"
+      ],
+      "whiteBalance": [
+        "whiteBalance"
+      ],
+      "target": [
+        "target"
+      ],
+      "limitEV": [
+        "limitEV"
+      ],
+      "adaptation": [
+        "adaptation"
+      ]
+    },
+    "credit": "SAL Filter Lab; algorithm sources in SELECTED-SOURCES.md",
+    "source": "https://github.com/pmndrs/postprocessing/tree/9cf03cff26615636a564d8bfddf765edb8917441/src/passes"
+  }
+}

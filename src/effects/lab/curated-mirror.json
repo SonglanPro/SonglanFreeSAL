@@ -1,0 +1,34 @@
+{
+  "apiVersion": 1,
+  "id": "sal.curated-mirror",
+  "name": "半屏镜像",
+  "description": "保留指定半幅并镜像至另一侧，镜像轴可偏移。",
+  "fragment": "curated-mirror.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "side",
+      "label": "取源半幅（左/右/下/上）",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "step": 1
+    },
+    {
+      "key": "axis",
+      "label": "镜像轴位置",
+      "min": 0.05,
+      "max": 0.95,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "amount",
+      "label": "效果量",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    }
+  ]
+}

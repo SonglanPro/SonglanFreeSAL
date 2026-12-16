@@ -1,0 +1,30 @@
+// Defocused light discs with a fine lens rim, soft bloom and depth-dependent drift.
+vec3 glowRandom(float n){vec3 p=fract(vec3(n+p_seed)*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
+vec3 glowColor(){vec3 c=vec3(p_red,p_green,p_blue);return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));}
+vec4 salEffect(vec2 uv){
+ vec4 result=salSampleInput(uv);if(p_count<1.||p_opacity<=0.)return result;
+ float t=uTime*p_speed;vec3 color=glowColor();
+ for(int i=0;i<128;i++){
+  if(float(i)>=floor(p_count))break;
+  vec3 r=glowRandom(float(i)+1.);float depth=r.z,phase=r.x*6.2831853;
+  float radius=p_size*(.3+1.5*depth*depth);
+  float bound=radius*2.8+1.+p_blur*3.5;
+  if(abs((fract(uv.y-(r.y+t*(.008+.025*depth))+.5)-.5)*uResolution.y)>bound)continue;
+  vec2 center=fract(r.xy+vec2(t*p_drift*(.012+.025*depth)+sin(t*(.3+.25*r.y)+phase)*.025,-t*(.008+.025*depth)*p_directionY));
+  vec2 q=(fract(uv-center+.5)-.5)*uResolution;
+  if(any(greaterThan(abs(q),vec2(bound))))continue;
+  float pulse=mix(1.,.5+.5*(.5+.5*sin(t*(.65+r.y)+phase)),p_twinkle);
+  float defocus=smoothstep(radius*.12,radius*.75,p_blur),blurred=0.;if(defocus>0.){
+   float variance=radius*radius*.4+p_blur*p_blur+.4225,d=length(q)/sqrt(variance);
+   blurred=radius*radius*.3/variance*exp(-d*d*.5)*(1.-smoothstep(2.8,3.5,d));
+  }
+  if(defocus>=1.){float alpha=blurred*pulse*p_opacity;result=vec4(color*alpha,alpha)+result*(1.-alpha);continue;}
+  float d=length(q)/radius,blur=.12+.27*(1.-depth)+(.6+p_blur)/radius;
+  float disc=(1.-smoothstep(.72-blur,.72+blur,d))*.38;
+  float rim=exp(-pow((d-.68)/max(.08,blur*.55),2.))*.16;
+  float core=exp(-d*d*5.)*.28,halo=exp(-d*d*.95)*.16;
+  float alpha=mix(clamp(disc+rim+core+halo,0.,1.)*(1.-smoothstep(1.9,2.8,d))*min(1.,radius*radius/.4225),blurred,defocus)*pulse*p_opacity;
+  result=vec4(color*alpha,alpha)+result*(1.-alpha);
+ }
+ return result;
+}

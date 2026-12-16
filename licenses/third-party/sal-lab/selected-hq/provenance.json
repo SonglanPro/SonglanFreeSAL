@@ -1,0 +1,88 @@
+{
+  "stage": "source-attribution",
+  "effects": 8,
+  "algorithmParameters": 62,
+  "totalParameters": 70,
+  "entries": [
+    {
+      "file": "selected-hq-auto.json",
+      "id": "sal.selected-hq-auto",
+      "name": "精细自动色彩调整",
+      "description": "自动平衡画面亮度和偏色，保留透明背景；适应速度控制明暗变化的平滑程度。",
+      "category": "自动色彩调整",
+      "role": "filter"
+    },
+    {
+      "file": "selected-hq-bloom.json",
+      "id": "selected.hq-bloom",
+      "name": "精细多尺度光晕",
+      "description": "让亮部从细到宽柔和扩散；可调整起光阈值、强度和扩散范围。",
+      "category": "光晕",
+      "role": "filter"
+    },
+    {
+      "file": "selected-hq-grade.json",
+      "id": "sal.selected-hq-grade",
+      "name": "精选 · 线性 HDR 精细调色",
+      "description": "细调曝光、白平衡、对比和色彩，并独立控制暗部、中间调与亮部的RGB。",
+      "category": "调色",
+      "role": "filter"
+    },
+    {
+      "file": "selected-hq-sharpen.json",
+      "id": "sal.selected-hq-sharpen",
+      "name": "精选 · AMD CAS 精细锐化",
+      "description": "增强细小纹理与轮廓，按局部对比调整锐化力度；透明边缘保持干净。",
+      "category": "锐化",
+      "role": "filter"
+    },
+    {
+      "file": "selected-hq-light.json",
+      "id": "sal.selected-hq-light",
+      "name": "精细光照 · 径向体积光",
+      "description": "从画面亮部拉出柔和光束，可调整光源位置、长度、衰减和颜色；适用于二维图片。",
+      "category": "光照",
+      "role": "filter"
+    },
+    {
+      "file": "selected-hq-particles.json",
+      "id": "sal.selected-hq-particles",
+      "name": "精细粒子 · 柔光星尘",
+      "description": "叠加柔和飘动的星尘，调节数量、大小、闪烁、星芒和颜色；支持透明背景。",
+      "category": "粒子特效",
+      "role": "generator"
+    },
+    {
+      "file": "selected-hq-bokeh.json",
+      "id": "selected.hq-bokeh",
+      "name": "精细二维光圈模糊",
+      "description": "用可旋转的多边形光圈柔化画面，调整叶片与高光；没有深度时不区分前后景。",
+      "category": "光圈模糊",
+      "role": "filter"
+    },
+    {
+      "file": "selected-hq-edge.json",
+      "id": "sal.selected-hq-edge",
+      "name": "精细边缘光",
+      "description": "沿主体轮廓或明暗交界添加细边与柔光，可调整宽度、阈值和光色。",
+      "category": "边缘光",
+      "role": "filter"
+    }
+  ],
+  "files": [
+    {
+      "path": "NOTICE.md",
+      "sha256": "ac64ccbad449cd6b6bf58ffba694d0106c225ade584c2a906806119a18d2c12e"
+    },
+    {
+      "path": "SELECTED-SOURCES.md",
+      "sha256": "60a6ce3c6d96016ccc56df991936b827cd7b3d231780271f0b75bba5b96f2a67"
+    },
+    {
+      "path": "catalog.json",
+      "sha256": "f852cc6c6375a5d20612c9dcd34424cc1b722d5d21d32cd65ca73f5fb73040ee"
+    }
+  ],
+  "revision": "2026-12-16",
+  "sourceDirectory": "src/effects/lab"
+}

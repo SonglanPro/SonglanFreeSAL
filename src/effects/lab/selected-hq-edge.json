@@ -1,0 +1,172 @@
+{
+  "apiVersion": 3,
+  "id": "sal.selected-hq-edge",
+  "name": "精细轮廓光",
+  "description": "Alpha轮廓与亮度Sobel边缘，17点可分离柔光与细边叠加；透明区域可生成有效光晕。",
+  "fragment": "selected-hq-edge.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "amount",
+      "label": "轮廓光强度",
+      "min": 0,
+      "max": 3,
+      "default": 0.8,
+      "step": 0.01
+    },
+    {
+      "key": "width",
+      "label": "柔光宽度 像素",
+      "min": 0.5,
+      "max": 32,
+      "default": 8,
+      "step": 0.1
+    },
+    {
+      "key": "threshold",
+      "label": "边缘阈值",
+      "min": 0,
+      "max": 1,
+      "default": 0.08,
+      "step": 0.01
+    },
+    {
+      "key": "lumaWeight",
+      "label": "亮度边缘",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "red",
+      "label": "光色 红",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "step": 0.01
+    },
+    {
+      "key": "green",
+      "label": "光色 绿",
+      "min": 0,
+      "max": 1,
+      "default": 0.6,
+      "step": 0.01
+    },
+    {
+      "key": "blue",
+      "label": "光色 蓝",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    }
+  ],
+  "native": {
+    "format": "isf",
+    "inputs": [
+      {
+        "NAME": "inputImage",
+        "TYPE": "image"
+      },
+      {
+        "NAME": "amount",
+        "LABEL": "轮廓光强度",
+        "TYPE": "float",
+        "MIN": 0,
+        "MAX": 3,
+        "DEFAULT": 0.8
+      },
+      {
+        "NAME": "width",
+        "LABEL": "柔光宽度 像素",
+        "TYPE": "float",
+        "MIN": 0.5,
+        "MAX": 32,
+        "DEFAULT": 8
+      },
+      {
+        "NAME": "threshold",
+        "LABEL": "边缘阈值",
+        "TYPE": "float",
+        "MIN": 0,
+        "MAX": 1,
+        "DEFAULT": 0.08
+      },
+      {
+        "NAME": "lumaWeight",
+        "LABEL": "亮度边缘",
+        "TYPE": "float",
+        "MIN": 0,
+        "MAX": 1,
+        "DEFAULT": 0.5
+      },
+      {
+        "NAME": "red",
+        "LABEL": "光色 红",
+        "TYPE": "float",
+        "MIN": 0,
+        "MAX": 1,
+        "DEFAULT": 0.25
+      },
+      {
+        "NAME": "green",
+        "LABEL": "光色 绿",
+        "TYPE": "float",
+        "MIN": 0,
+        "MAX": 1,
+        "DEFAULT": 0.6
+      },
+      {
+        "NAME": "blue",
+        "LABEL": "光色 蓝",
+        "TYPE": "float",
+        "MIN": 0,
+        "MAX": 1,
+        "DEFAULT": 1
+      }
+    ],
+    "passes": [
+      {
+        "TARGET": "edgeMask",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "edgeX",
+        "FLOAT": true
+      },
+      {
+        "TARGET": "edgeY",
+        "FLOAT": true
+      },
+      {}
+    ],
+    "imported": {},
+    "bindings": {
+      "amount": [
+        "amount"
+      ],
+      "width": [
+        "width"
+      ],
+      "threshold": [
+        "threshold"
+      ],
+      "lumaWeight": [
+        "lumaWeight"
+      ],
+      "red": [
+        "red"
+      ],
+      "green": [
+        "green"
+      ],
+      "blue": [
+        "blue"
+      ]
+    },
+    "credit": "SAL Filter Lab; algorithm sources in SELECTED-SOURCES.md",
+    "source": "https://github.com/mrdoob/three.js/blob/c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594/examples/jsm/shaders/SobelOperatorShader.js"
+  }
+}

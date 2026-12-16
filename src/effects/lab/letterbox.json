@@ -1,0 +1,14 @@
+{
+  "apiVersion": 1,
+  "id": "sal.letterbox",
+  "name": "电影遮幅",
+  "description": "在整体画面按目标宽高比添加上下或左右遮幅。",
+  "fragment": "letterbox.frag",
+  "alpha": "modify",
+  "parameters": [
+    {"key":"ratio","label":"遮幅宽高比","min":0.5,"max":4,"default":2.35,"step":0.01},
+    {"key":"red","label":"遮幅颜色 红","min":0,"max":1,"default":0,"step":0.01},
+    {"key":"green","label":"遮幅颜色 绿","min":0,"max":1,"default":0,"step":0.01},
+    {"key":"blue","label":"遮幅颜色 蓝","min":0,"max":1,"default":0,"step":0.01}
+  ]
+}

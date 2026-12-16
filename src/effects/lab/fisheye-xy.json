@@ -1,0 +1,47 @@
+{
+  "apiVersion": 1,
+  "id": "sal.fisheye-xy",
+  "name": "鱼眼变形",
+  "description": "支持画幅补偿的鱼眼畸变、黑色或来源原画边缘填充，以及双轴变形。",
+  "fragment": "fisheye-xy.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "powerx",
+      "label": "X 轴畸变",
+      "min": -2,
+      "max": 2,
+      "default": 1.2,
+      "step": 0.01
+    },
+    {
+      "key": "powery",
+      "label": "Y 轴畸变",
+      "min": -2,
+      "max": 2,
+      "default": 0.6,
+      "step": 0.01
+    },
+    {
+      "key": "centerx",
+      "label": "中心 X",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "centery",
+      "label": "中心 Y",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {"key":"mode","label":"鱼眼模式","min":0,"max":1,"default":0,"step":1,"choiceLabels":["鱼眼畸变","双轴变形"]},
+    {"key":"intensity","label":"畸变强度","min":0,"max":1,"default":0.2,"step":0.01},
+    {"key":"scale","label":"画面缩放","min":0,"max":2,"default":1,"step":0.01},
+    {"key":"softness","label":"边缘柔和度","min":0,"max":1,"default":0.1,"step":0.01},
+    {"key":"edge_fill","label":"边缘填充","min":0,"max":1,"default":0,"step":1,"choiceLabels":["黑色","来源原画"]}
+  ]
+}

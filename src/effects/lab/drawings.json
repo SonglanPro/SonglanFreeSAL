@@ -1,0 +1,42 @@
+{
+  "apiVersion": 1,
+  "id": "sal.drawings",
+  "name": "手绘素描",
+  "description": "邻域明暗边缘转铅笔线，可叠加随亮度变化的排线。",
+  "fragment": "drawings.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {
+      "key": "strength",
+      "label": "效果强度",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "edge",
+      "label": "线条力度",
+      "min": 0,
+      "max": 5,
+      "default": 2,
+      "step": 0.01
+    },
+    {
+      "key": "hatch",
+      "label": "排线浓度",
+      "min": 0,
+      "max": 1,
+      "default": 0.25,
+      "step": 0.01
+    },
+    {
+      "key": "spacing",
+      "label": "排线间距（像素）",
+      "min": 2,
+      "max": 32,
+      "default": 6,
+      "step": 1
+    }
+  ]
+}

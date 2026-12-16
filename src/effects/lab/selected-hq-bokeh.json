@@ -1,0 +1,164 @@
+{
+  "apiVersion": 3,
+  "id": "selected.hq-bokeh",
+  "name": "精细二维光圈模糊",
+  "description": "无深度二维光圈卷积：2至12环、圆形／多边形叶片、旋转、边界羽化、高光增益与Alpha归一；不是景深。",
+  "fragment": "selected-hq-bokeh.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "radius",
+      "label": "二维光圈半径（像素）",
+      "min": 0,
+      "max": 64,
+      "default": 12,
+      "step": 0.001
+    },
+    {
+      "key": "rings",
+      "label": "采样环数",
+      "min": 2,
+      "max": 12,
+      "default": 8,
+      "step": 1
+    },
+    {
+      "key": "blades",
+      "label": "叶片数（0圆形／3至12）",
+      "min": 0,
+      "max": 12,
+      "default": 6,
+      "step": 1
+    },
+    {
+      "key": "rotation",
+      "label": "光圈旋转（度）",
+      "min": -180,
+      "max": 180,
+      "default": 0,
+      "step": 0.001
+    },
+    {
+      "key": "highlights",
+      "label": "高光增益",
+      "min": 0,
+      "max": 6,
+      "default": 1,
+      "step": 0.001
+    },
+    {
+      "key": "threshold",
+      "label": "线性高光阈值",
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "step": 0.001
+    },
+    {
+      "key": "bias",
+      "label": "外环权重",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.001
+    }
+  ],
+  "native": {
+    "format": "isf",
+    "inputs": [
+      {
+        "NAME": "inputImage",
+        "TYPE": "image"
+      },
+      {
+        "NAME": "radius",
+        "LABEL": "二维光圈半径（像素）",
+        "TYPE": "float",
+        "DEFAULT": 12,
+        "MIN": 0,
+        "MAX": 64
+      },
+      {
+        "NAME": "rings",
+        "LABEL": "采样环数",
+        "TYPE": "long",
+        "DEFAULT": 8,
+        "MIN": 2,
+        "MAX": 12
+      },
+      {
+        "NAME": "blades",
+        "LABEL": "叶片数（0圆形／3至12）",
+        "TYPE": "long",
+        "DEFAULT": 6,
+        "MIN": 0,
+        "MAX": 12
+      },
+      {
+        "NAME": "rotation",
+        "LABEL": "光圈旋转（度）",
+        "TYPE": "float",
+        "DEFAULT": 0,
+        "MIN": -180,
+        "MAX": 180
+      },
+      {
+        "NAME": "highlights",
+        "LABEL": "高光增益",
+        "TYPE": "float",
+        "DEFAULT": 1,
+        "MIN": 0,
+        "MAX": 6
+      },
+      {
+        "NAME": "threshold",
+        "LABEL": "线性高光阈值",
+        "TYPE": "float",
+        "DEFAULT": 0.7,
+        "MIN": 0,
+        "MAX": 1
+      },
+      {
+        "NAME": "bias",
+        "LABEL": "外环权重",
+        "TYPE": "float",
+        "DEFAULT": 0.5,
+        "MIN": 0,
+        "MAX": 1
+      }
+    ],
+    "passes": [
+      {
+        "TARGET": "apertureInput",
+        "FLOAT": true
+      },
+      {}
+    ],
+    "imported": {},
+    "bindings": {
+      "radius": [
+        "radius"
+      ],
+      "rings": [
+        "rings"
+      ],
+      "blades": [
+        "blades"
+      ],
+      "rotation": [
+        "rotation"
+      ],
+      "highlights": [
+        "highlights"
+      ],
+      "threshold": [
+        "threshold"
+      ],
+      "bias": [
+        "bias"
+      ]
+    },
+    "credit": "New 2D aperture convolution informed by Three BokehShader2 (MIT) and postprocessing BokehMaterial (Zlib); not original depth-of-field",
+    "source": "https://github.com/mrdoob/three.js"
+  }
+}

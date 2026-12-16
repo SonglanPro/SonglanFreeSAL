@@ -1,0 +1,42 @@
+{
+  "apiVersion": 1,
+  "id": "sal.twist",
+  "name": "扭转",
+  "description": "圆形范围内以余弦权重旋转，边界连续回到原图。",
+  "fragment": "twist.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "angle",
+      "label": "扭转角度",
+      "min": -360,
+      "max": 360,
+      "default": 115,
+      "step": 1
+    },
+    {
+      "key": "radius",
+      "label": "影响半径（短边比例）",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "centerx",
+      "label": "中心 X",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "centery",
+      "label": "中心 Y",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    }
+  ]
+}

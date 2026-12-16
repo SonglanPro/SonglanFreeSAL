@@ -1,0 +1,138 @@
+{
+  "apiVersion": 1,
+  "id": "sal.selected-hq-grade",
+  "name": "精选 · 线性 HDR 精细调色",
+  "description": "SweetFX Lift/Gamma/Gain与Vibrance数学的线性HDR扩展，Bradford白平衡、曝光和对比枢轴；中性无损，保留透明度。",
+  "fragment": "selected-hq-grade.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {
+      "key": "exposure",
+      "label": "曝光 EV",
+      "min": -4,
+      "max": 4,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "temperature",
+      "label": "白平衡 K",
+      "min": 4000,
+      "max": 12000,
+      "default": 6504,
+      "step": 1
+    },
+    {
+      "key": "tint",
+      "label": "白平衡绿品红",
+      "min": -0.05,
+      "max": 0.05,
+      "default": 0,
+      "step": 0.001
+    },
+    {
+      "key": "contrast",
+      "label": "对比",
+      "min": 0.25,
+      "max": 2,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "pivot",
+      "label": "对比枢轴（线性）",
+      "min": 0.01,
+      "max": 1,
+      "default": 0.18,
+      "step": 0.01
+    },
+    {
+      "key": "saturation",
+      "label": "饱和度",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "vibrance",
+      "label": "自然饱和",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "liftRed",
+      "label": "阴影 Lift 红",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "liftGreen",
+      "label": "阴影 Lift 绿",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "liftBlue",
+      "label": "阴影 Lift 蓝",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "gammaRed",
+      "label": "中调 Gamma 红",
+      "min": 0.2,
+      "max": 3,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "gammaGreen",
+      "label": "中调 Gamma 绿",
+      "min": 0.2,
+      "max": 3,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "gammaBlue",
+      "label": "中调 Gamma 蓝",
+      "min": 0.2,
+      "max": 3,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "gainRed",
+      "label": "高光 Gain 红",
+      "min": 0,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "gainGreen",
+      "label": "高光 Gain 绿",
+      "min": 0,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "gainBlue",
+      "label": "高光 Gain 蓝",
+      "min": 0,
+      "max": 4,
+      "default": 1,
+      "step": 0.01
+    }
+  ]
+}

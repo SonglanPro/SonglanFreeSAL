@@ -1,0 +1,684 @@
+[
+  {
+    "id": "sal.bloom",
+    "file": "bloom.json",
+    "fragment": "bloom.frag",
+    "name": "泛光",
+    "upstream": "https://github.com/exeldro/obs-shaderfilter/blob/4b48d4f7c41d991903061c30e119e020cfe02de4/data/examples/bloom.shader",
+    "upstreamCommit": "4b48d4f7c41d991903061c30e119e020cfe02de4",
+    "upstreamSha256": "58de6ef4f172b3aa73f20d46a8c6d310c527de8ed493b29266823254218c6043",
+    "implementation": "独立实现亮部阈值与48点径向加权扩散。",
+    "attribution": "Charles Fettinger；OpenGL转换 Exeldro",
+    "license": "上游仓库GPL-2.0，原文见licenses/obs-shaderfilter-GPL-2.0.txt；本次独立实现，未复制上游源码。",
+    "differences": "原版对所有采样颜色累加；本版增加线性亮部阈值，固定12方向×4圈，半径使用真实像素。Alpha采用源与光晕并集；画布不扩展。",
+    "alpha": "modify",
+    "parameters": [
+      {
+        "key": "radius",
+        "label": "光晕半径（像素）",
+        "min": 0,
+        "max": 48,
+        "default": 12,
+        "step": 0.5,
+        "note": "以输入实际像素计；聚光灯单独使用相对短边比例。"
+      },
+      {
+        "key": "threshold",
+        "label": "亮部阈值（线性）",
+        "min": 0,
+        "max": 1,
+        "default": 0.55,
+        "step": 0.01,
+        "note": "线性RGB域阈值，不是显示sRGB数值。"
+      },
+      {
+        "key": "intensity",
+        "label": "泛光强度",
+        "min": 0,
+        "max": 3,
+        "default": 0.65,
+        "step": 0.01,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      }
+    ]
+  },
+  {
+    "id": "sal.drop-shadow",
+    "file": "drop-shadow.json",
+    "fragment": "drop-shadow.frag",
+    "name": "投影",
+    "upstream": "https://github.com/exeldro/obs-shaderfilter/blob/4b48d4f7c41d991903061c30e119e020cfe02de4/data/examples/drop_shadow.shader",
+    "upstreamCommit": "4b48d4f7c41d991903061c30e119e020cfe02de4",
+    "upstreamSha256": "e6fa1f9c0fab88d972994cd71b809ad6d87bbe005aae315bdfdbc4dd3ed883c1",
+    "implementation": "独立实现Alpha方框模糊、偏移及源在前的预乘合成。",
+    "attribution": "Charles Fettinger（修改）；OpenGL转换 Exeldro",
+    "license": "上游仓库GPL-2.0，原文见licenses/obs-shaderfilter-GPL-2.0.txt；本次独立实现，未复制上游源码。",
+    "differences": "最大半径8（289邻域样本），原版最大15。正Y定义为视觉向下；去除原is_alpha_premultiplied开关，由宿主统一输入预乘Alpha。",
+    "alpha": "modify",
+    "parameters": [
+      {
+        "key": "offset_x",
+        "label": "水平偏移（像素，右正）",
+        "min": -128,
+        "max": 128,
+        "default": 8,
+        "step": 1,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "offset_y",
+        "label": "垂直偏移（像素，下正）",
+        "min": -128,
+        "max": 128,
+        "default": 8,
+        "step": 1,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "blur",
+        "label": "模糊半径（像素）",
+        "min": 0,
+        "max": 8,
+        "default": 3,
+        "step": 1,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "opacity",
+        "label": "投影不透明度",
+        "min": 0,
+        "max": 1,
+        "default": 0.65,
+        "step": 0.01,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "red",
+        "label": "投影红（线性）",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "step": 0.01,
+        "note": "线性红分量；不是sRGB显示值。"
+      },
+      {
+        "key": "green",
+        "label": "投影绿（线性）",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "step": 0.01,
+        "note": "线性绿分量；不是sRGB显示值。"
+      },
+      {
+        "key": "blue",
+        "label": "投影蓝（线性）",
+        "min": 0,
+        "max": 1,
+        "default": 0,
+        "step": 0.01,
+        "note": "线性蓝分量；不是sRGB显示值。"
+      }
+    ]
+  },
+  {
+    "id": "sal.shine",
+    "file": "shine.json",
+    "fragment": "shine.frag",
+    "name": "扫光",
+    "upstream": "https://github.com/exeldro/obs-shaderfilter/blob/4b48d4f7c41d991903061c30e119e020cfe02de4/data/examples/shine.shader",
+    "upstreamCommit": "4b48d4f7c41d991903061c30e119e020cfe02de4",
+    "upstreamSha256": "17674974ef6034cb32ed2b0ecb82ae21f3b2e4764f21613654fb42fb82e317db",
+    "implementation": "独立实现由位置、速度、宽度与角度控制的周期程序光带。",
+    "attribution": "Charles Fettinger；OpenGL转换 Exeldro",
+    "license": "上游仓库GPL-2.0，原文见licenses/obs-shaderfilter-GPL-2.0.txt；本次独立实现，未复制上游源码。",
+    "differences": "不使用原l_tex额外luma纹理，不实现隐藏、wipe、glitch、ease等原版模式；固定uTime。位置为周期相位，0和1相同。颜色参数为线性RGB，加光但保留源Alpha。",
+    "alpha": "preserve",
+    "parameters": [
+      {
+        "key": "position",
+        "label": "光带位置",
+        "min": 0,
+        "max": 1,
+        "default": 0.5,
+        "step": 0.01,
+        "note": "周期相位，0和1等价；0.5在画面中部。"
+      },
+      {
+        "key": "speed",
+        "label": "速度（周期/秒）",
+        "min": -2,
+        "max": 2,
+        "default": 0.2,
+        "step": 0.01,
+        "note": "按uTime秒推进；扫光为可正反周期/秒，聚光灯0静止。"
+      },
+      {
+        "key": "width",
+        "label": "光带宽度",
+        "min": 0.01,
+        "max": 1,
+        "default": 0.18,
+        "step": 0.01,
+        "note": "投影到光带法线方向后的归一化全宽。"
+      },
+      {
+        "key": "angle",
+        "label": "光带法线角度（度）",
+        "min": -180,
+        "max": 180,
+        "default": -20,
+        "step": 1,
+        "note": "光带法线角度，0度产生竖向光带、90度产生横向光带。"
+      },
+      {
+        "key": "intensity",
+        "label": "加光强度",
+        "min": 0,
+        "max": 3,
+        "default": 0.5,
+        "step": 0.01,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "red",
+        "label": "光色红（线性）",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "线性红分量；不是sRGB显示值。"
+      },
+      {
+        "key": "green",
+        "label": "光色绿（线性）",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "线性绿分量；不是sRGB显示值。"
+      },
+      {
+        "key": "blue",
+        "label": "光色蓝（线性）",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "线性蓝分量；不是sRGB显示值。"
+      }
+    ]
+  },
+  {
+    "id": "sal.spotlight",
+    "file": "spotlight.json",
+    "fragment": "spotlight.frag",
+    "name": "聚光灯",
+    "upstream": "https://github.com/exeldro/obs-shaderfilter/blob/4b48d4f7c41d991903061c30e119e020cfe02de4/data/examples/spotlight.shader",
+    "upstreamCommit": "4b48d4f7c41d991903061c30e119e020cfe02de4",
+    "upstreamSha256": "621abdb65b8863a62869c6e5d88d6813f11abe919f7d89d236c8d01c4c6a6c95",
+    "implementation": "独立实现圆形柔边聚光、环境光和可选周期轨迹。",
+    "attribution": "Charles Fettinger",
+    "license": "上游仓库GPL-2.0，原文见licenses/obs-shaderfilter-GPL-2.0.txt；本次独立实现，未复制上游源码。",
+    "differences": "不是原版三维法线点积幂函数；采用短边比例圆形灯斑，半径/柔边/环境光控制，无随机glitch。保留源Alpha，不随灯光压暗Alpha。",
+    "alpha": "preserve",
+    "parameters": [
+      {
+        "key": "center_x",
+        "label": "中心X（左到右）",
+        "min": 0,
+        "max": 1,
+        "default": 0.5,
+        "step": 0.01,
+        "note": "归一化位置，0在左、1在右。"
+      },
+      {
+        "key": "center_y",
+        "label": "中心Y（上到下）",
+        "min": 0,
+        "max": 1,
+        "default": 0.5,
+        "step": 0.01,
+        "note": "归一化位置，0在上、1在下。"
+      },
+      {
+        "key": "radius",
+        "label": "半径（相对短边）",
+        "min": 0.01,
+        "max": 1,
+        "default": 0.4,
+        "step": 0.01,
+        "note": "以输入实际像素计；聚光灯单独使用相对短边比例。"
+      },
+      {
+        "key": "softness",
+        "label": "柔边（相对短边）",
+        "min": 0.01,
+        "max": 1,
+        "default": 0.2,
+        "step": 0.01,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "ambient",
+        "label": "环境光",
+        "min": 0,
+        "max": 1,
+        "default": 0.3,
+        "step": 0.01,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "intensity",
+        "label": "灯光强度",
+        "min": 0,
+        "max": 3,
+        "default": 1,
+        "step": 0.01,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "speed",
+        "label": "运动速度（周期/秒）",
+        "min": 0,
+        "max": 2,
+        "default": 0,
+        "step": 0.01,
+        "note": "按uTime秒推进；扫光为可正反周期/秒，聚光灯0静止。"
+      },
+      {
+        "key": "red",
+        "label": "光色红（线性）",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "线性红分量；不是sRGB显示值。"
+      },
+      {
+        "key": "green",
+        "label": "光色绿（线性）",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "线性绿分量；不是sRGB显示值。"
+      },
+      {
+        "key": "blue",
+        "label": "光色蓝（线性）",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "线性蓝分量；不是sRGB显示值。"
+      }
+    ]
+  },
+  {
+    "id": "sal.vignette",
+    "file": "vignette.json",
+    "fragment": "vignette.frag",
+    "name": "暗角",
+    "upstream": "https://github.com/exeldro/obs-shaderfilter/blob/4b48d4f7c41d991903061c30e119e020cfe02de4/data/examples/vignetting.shader",
+    "upstreamCommit": "4b48d4f7c41d991903061c30e119e020cfe02de4",
+    "upstreamSha256": "ec59501c7f142f7e78e6af463d81203e135089b91849b1a1aed33b6d8a1af0fa",
+    "implementation": "独立实现可移动中心的椭圆平滑暗角。",
+    "attribution": "Q-mii、Exeldro（OpenGL转换；原作者未在文件标明）",
+    "license": "上游仓库GPL-2.0，原文见licenses/obs-shaderfilter-GPL-2.0.txt；本次独立实现，未复制上游源码。",
+    "differences": "不保留原纵向sin增亮项或负值因子，统一只压暗并保留Alpha；外圈小于内圈时以内圈+0.001形成硬边过渡。",
+    "alpha": "preserve",
+    "parameters": [
+      {
+        "key": "inner",
+        "label": "内圈半径",
+        "min": 0,
+        "max": 2,
+        "default": 0.35,
+        "step": 0.01,
+        "note": "相对归一化中心半宽/半高的内圈半径。"
+      },
+      {
+        "key": "outer",
+        "label": "外圈半径",
+        "min": 0.01,
+        "max": 2,
+        "default": 1.1,
+        "step": 0.01,
+        "note": "低于内圈时使用内圈+0.001，避免非法smoothstep。"
+      },
+      {
+        "key": "amount",
+        "label": "暗角强度",
+        "min": 0,
+        "max": 1,
+        "default": 0.6,
+        "step": 0.01,
+        "note": "0恢复原效果输入；色差项以最大径向像素偏移标度表示。"
+      },
+      {
+        "key": "center_x",
+        "label": "中心X（左到右）",
+        "min": 0,
+        "max": 1,
+        "default": 0.5,
+        "step": 0.01,
+        "note": "归一化位置，0在左、1在右。"
+      },
+      {
+        "key": "center_y",
+        "label": "中心Y（上到下）",
+        "min": 0,
+        "max": 1,
+        "default": 0.5,
+        "step": 0.01,
+        "note": "归一化位置，0在上、1在下。"
+      }
+    ]
+  },
+  {
+    "id": "sal.chromatic-aberration",
+    "file": "chromatic-aberration.json",
+    "fragment": "chromatic-aberration.frag",
+    "name": "色差",
+    "upstream": "https://github.com/exeldro/obs-shaderfilter/blob/4b48d4f7c41d991903061c30e119e020cfe02de4/data/examples/chromatic-aberration.shader",
+    "upstreamCommit": "4b48d4f7c41d991903061c30e119e020cfe02de4",
+    "upstreamSha256": "7b8a0ad7c160e32c0fee2d824bca468d9ee016ffe9e1b28dd53fe09888c9fc57",
+    "implementation": "独立实现径向红蓝位移，未复制Shadertoy代码。",
+    "attribution": "上游引用Shadertoy XssGz8；OBS/OpenGL转换 Exeldro",
+    "license": "上游仓库GPL-2.0；Shadertoy单文件许可未确认，因此仅作语义参考、无源码复制。",
+    "differences": "原Shadertoy文件无明确单文件再分发许可；不移植光谱迭代、Brown-Conrady/barrel、随机或gamma重复转换。绿色保持原位置，红蓝向中心/外围采样，保留源Alpha。",
+    "alpha": "preserve",
+    "parameters": [
+      {
+        "key": "amount",
+        "label": "径向偏移（像素）",
+        "min": 0,
+        "max": 40,
+        "default": 3,
+        "step": 0.1,
+        "note": "0恢复原效果输入；色差项以最大径向像素偏移标度表示。"
+      },
+      {
+        "key": "center_x",
+        "label": "中心X（左到右）",
+        "min": 0,
+        "max": 1,
+        "default": 0.5,
+        "step": 0.01,
+        "note": "归一化位置，0在左、1在右。"
+      },
+      {
+        "key": "center_y",
+        "label": "中心Y（上到下）",
+        "min": 0,
+        "max": 1,
+        "default": 0.5,
+        "step": 0.01,
+        "note": "归一化位置，0在上、1在下。"
+      }
+    ]
+  },
+  {
+    "id": "sal.rgb-split",
+    "file": "rgb-split.json",
+    "fragment": "rgb-split.frag",
+    "name": "RGB通道分离",
+    "upstream": "https://github.com/exeldro/obs-shaderfilter/blob/4b48d4f7c41d991903061c30e119e020cfe02de4/data/examples/rgb_split.shader",
+    "upstreamCommit": "4b48d4f7c41d991903061c30e119e020cfe02de4",
+    "upstreamSha256": "82f6b8377b80203a28c2d6476f3eca7080cdd4e0f0f9c453f1a091ec3c5659ff",
+    "implementation": "独立实现三个通道的独立XY平移。",
+    "attribution": "原文件未标作者；obs-shaderfilter项目贡献者",
+    "license": "上游仓库GPL-2.0，原文见licenses/obs-shaderfilter-GPL-2.0.txt；本次独立实现，未复制上游源码。",
+    "differences": "原版单位为归一化百分比，本版为实际像素，正值向右/下；每次采样先反预乘，组合后乘源Alpha，越界通道为0。",
+    "alpha": "preserve",
+    "parameters": [
+      {
+        "key": "red_x",
+        "label": "红通道X（像素）",
+        "min": -128,
+        "max": 128,
+        "default": 3,
+        "step": 0.25,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "red_y",
+        "label": "红通道Y（像素）",
+        "min": -128,
+        "max": 128,
+        "default": 0,
+        "step": 0.25,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "green_x",
+        "label": "绿通道X（像素）",
+        "min": -128,
+        "max": 128,
+        "default": 0,
+        "step": 0.25,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "green_y",
+        "label": "绿通道Y（像素）",
+        "min": -128,
+        "max": 128,
+        "default": 0,
+        "step": 0.25,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "blue_x",
+        "label": "蓝通道X（像素）",
+        "min": -128,
+        "max": 128,
+        "default": -3,
+        "step": 0.25,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      },
+      {
+        "key": "blue_y",
+        "label": "蓝通道Y（像素）",
+        "min": -128,
+        "max": 128,
+        "default": 0,
+        "step": 0.25,
+        "note": "按中文标签调节；数值限制与默认值由描述文件验证。"
+      }
+    ]
+  },
+  {
+    "id": "sal.box-blur",
+    "file": "box-blur.json",
+    "fragment": "box-blur.frag",
+    "name": "方框模糊",
+    "upstream": "https://github.com/exeldro/obs-shaderfilter/blob/4b48d4f7c41d991903061c30e119e020cfe02de4/data/examples/box-blur.shader",
+    "upstreamCommit": "4b48d4f7c41d991903061c30e119e020cfe02de4",
+    "upstreamSha256": "f0fc505472d384f6e06cf8a2312df3208fb57df57f079be7a93404929aefbb91",
+    "implementation": "独立实现正方形等权预乘RGBA平均。",
+    "attribution": "原文件未标作者；obs-shaderfilter项目贡献者",
+    "license": "上游仓库GPL-2.0，原文见licenses/obs-shaderfilter-GPL-2.0.txt；本次独立实现，未复制上游源码。",
+    "differences": "半径上限8，步长固定1像素，修正原count从1开始及重复Alpha乘法；保留原两侧区域交集/并集语义。不是原Strength同时放大采样步长的稀疏核。",
+    "alpha": "modify",
+    "parameters": [
+      {
+        "key": "radius",
+        "label": "方框半径（像素）",
+        "min": 0,
+        "max": 8,
+        "default": 2,
+        "step": 1,
+        "note": "以输入实际像素计；聚光灯单独使用相对短边比例。"
+      },
+      {
+        "key": "mask_left",
+        "label": "左向区域",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "和右值之和>1时为两侧范围交集，否则为左右两条边带并集；本轴与垂直轴相交。"
+      },
+      {
+        "key": "mask_right",
+        "label": "右向区域",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "与左向区域组合；均为1时全画面。"
+      },
+      {
+        "key": "mask_top",
+        "label": "顶部区域",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "屏幕顶部起算；和底值规则同水平区域。"
+      },
+      {
+        "key": "mask_bottom",
+        "label": "底部区域",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "与顶部区域组合；均为1时全画面。"
+      }
+    ]
+  },
+  {
+    "id": "sal.gaussian-blur-advanced",
+    "file": "gaussian-blur-advanced.json",
+    "fragment": "gaussian-blur-advanced.frag",
+    "name": "高级高斯模糊",
+    "upstream": "https://github.com/exeldro/obs-shaderfilter/blob/4b48d4f7c41d991903061c30e119e020cfe02de4/data/examples/gaussian-blur-advanced.shader",
+    "upstreamCommit": "4b48d4f7c41d991903061c30e119e020cfe02de4",
+    "upstreamSha256": "32389cd6d6c78f583e57196caedc665fcff9e71ba35e87774dedabd62b0a8a89",
+    "implementation": "按上游方向×质量和区域约束语义独立实现径向均值。",
+    "attribution": "原文件未标作者；obs-shaderfilter项目贡献者",
+    "license": "上游仓库GPL-2.0，原文见licenses/obs-shaderfilter-GPL-2.0.txt；本次独立实现，未复制上游源码。",
+    "differences": "最多24方向×8质量+中心=193样本，原版可达100×100；并非数学高斯权重核。直接平均预乘RGBA，避免重复乘Alpha。参数Top对应屏幕上方。",
+    "alpha": "modify",
+    "parameters": [
+      {
+        "key": "radius",
+        "label": "采样半径（像素）",
+        "min": 0,
+        "max": 64,
+        "default": 8,
+        "step": 0.5,
+        "note": "以输入实际像素计；聚光灯单独使用相对短边比例。"
+      },
+      {
+        "key": "directions",
+        "label": "方向数",
+        "min": 1,
+        "max": 24,
+        "default": 12,
+        "step": 1,
+        "note": "取最近整数；角度等间隔。"
+      },
+      {
+        "key": "quality",
+        "label": "每向径向质量",
+        "min": 1,
+        "max": 8,
+        "default": 4,
+        "step": 1,
+        "note": "取最近整数；由内到外增加径向采样点。"
+      },
+      {
+        "key": "mask_left",
+        "label": "左向区域",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "和右值之和>1时为两侧范围交集，否则为左右两条边带并集；本轴与垂直轴相交。"
+      },
+      {
+        "key": "mask_right",
+        "label": "右向区域",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "与左向区域组合；均为1时全画面。"
+      },
+      {
+        "key": "mask_top",
+        "label": "顶部区域",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "屏幕顶部起算；和底值规则同水平区域。"
+      },
+      {
+        "key": "mask_bottom",
+        "label": "底部区域",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "与顶部区域组合；均为1时全画面。"
+      }
+    ]
+  },
+  {
+    "id": "sal.smart-denoise",
+    "file": "smart-denoise.json",
+    "fragment": "smart-denoise.frag",
+    "name": "智能降噪",
+    "upstream": "https://github.com/exeldro/obs-shaderfilter/blob/4b48d4f7c41d991903061c30e119e020cfe02de4/data/examples/smart_denoise.shader",
+    "upstreamCommit": "4b48d4f7c41d991903061c30e119e020cfe02de4",
+    "upstreamSha256": "f961582feec743cfd189d66dee92586ad71e590de0620da3201c8cc101e41622",
+    "implementation": "按标准双边滤波概念独立编写；未逐行复制BSD源码。",
+    "attribution": "Michele Morrone（glslSmartDeNoise）；Euiko（OBS转换，2025-02-10）",
+    "license": "原算法BSD-2-Clause，许可原文见licenses/SmartDeNoise-BSD-2-Clause.txt；本次独立实现，未复制上游源码。",
+    "differences": "使用圆形整数采样网格，空间权重×线性色差权重，并按邻居Alpha加权；保留源Alpha。Sigma默认1.5在0.1–3范围内，修正原默认5超过上限3。round(Sigma×系数)上限6，最多113有效样本；非AI。",
+    "alpha": "preserve",
+    "parameters": [
+      {
+        "key": "sigma",
+        "label": "空间Sigma（像素）",
+        "min": 0.1,
+        "max": 3,
+        "default": 1.5,
+        "step": 0.05,
+        "note": "空间权重标准差，越大越平滑。"
+      },
+      {
+        "key": "ksigma",
+        "label": "半径系数（最终上限6）",
+        "min": 0.5,
+        "max": 4,
+        "default": 2,
+        "step": 0.1,
+        "note": "采样半径为round(Sigma×系数)，最终最多6像素。"
+      },
+      {
+        "key": "threshold",
+        "label": "色差阈值（线性）",
+        "min": 0.01,
+        "max": 1,
+        "default": 0.15,
+        "step": 0.01,
+        "note": "线性RGB域阈值，不是显示sRGB数值。"
+      },
+      {
+        "key": "amount",
+        "label": "降噪强度",
+        "min": 0,
+        "max": 1,
+        "default": 1,
+        "step": 0.01,
+        "note": "0恢复原效果输入；色差项以最大径向像素偏移标度表示。"
+      }
+    ]
+  }
+]

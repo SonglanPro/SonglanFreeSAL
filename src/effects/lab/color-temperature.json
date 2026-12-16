@@ -1,0 +1,11 @@
+{
+  "apiVersion": 1,
+  "id": "sal.color-temperature",
+  "name": "色温",
+  "description": "负值偏冷、正值偏暖，0保持原色；线性白平衡调整，保留透明度。",
+  "fragment": "color-temperature.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {"key": "temperature", "label": "色温（冷 ← 0 → 暖）", "min": -100, "max": 100, "default": 0, "step": 1}
+  ]
+}

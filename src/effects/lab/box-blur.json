@@ -1,0 +1,52 @@
+{
+  "apiVersion": 1,
+  "id": "sal.box-blur",
+  "name": "方框模糊",
+  "description": "正方形等权预乘平均，最多17×17采样；可限制作用区域。",
+  "fragment": "box-blur.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "radius",
+      "label": "方框半径（像素）",
+      "min": 0,
+      "max": 8,
+      "default": 2,
+      "step": 1
+    },
+    {
+      "key": "mask_left",
+      "label": "左向区域",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "mask_right",
+      "label": "右向区域",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "mask_top",
+      "label": "顶部区域",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "mask_bottom",
+      "label": "底部区域",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {"key":"feather","label":"区域羽化","min":0,"max":0.5,"default":0.04,"step":0.01},
+    {"key":"shape","label":"区域形状","min":0,"max":3,"default":0,"step":1}
+  ]
+}

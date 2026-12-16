@@ -1,0 +1,42 @@
+{
+  "apiVersion": 1,
+  "id": "sal.color-chroma",
+  "name": "感知饱和与色域保护",
+  "description": "OKLab彩度与高光保护；SDR色域保护显式开启，默认保留HDR。",
+  "fragment": "color-chroma.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {
+      "key": "saturation",
+      "label": "感知彩度",
+      "min": 0,
+      "max": 2,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "vibrance",
+      "label": "低饱和彩度增强",
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "highlightProtect",
+      "label": "高光彩度保护",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "sdrProtect",
+      "label": "SDR色域保护",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "step": 0.01
+    }
+  ]
+}

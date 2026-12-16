@@ -1,0 +1,42 @@
+{
+  "apiVersion": 1,
+  "id": "sal.vhs",
+  "name": "VHS 录像带纹路",
+  "description": "行抖动和红蓝色带错位，保留独立饱和度控制。",
+  "fragment": "vhs.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "jitter",
+      "label": "行抖动（像素）",
+      "min": 0,
+      "max": 40,
+      "default": 2,
+      "step": 0.01
+    },
+    {
+      "key": "chroma",
+      "label": "色带错位（像素）",
+      "min": 0,
+      "max": 30,
+      "default": 2,
+      "step": 0.01
+    },
+    {
+      "key": "saturation",
+      "label": "饱和度",
+      "min": 0,
+      "max": 2,
+      "default": 0.8,
+      "step": 0.01
+    },
+    {
+      "key": "speed",
+      "label": "速度",
+      "min": 0,
+      "max": 10,
+      "default": 1,
+      "step": 0.01
+    }
+  ]
+}

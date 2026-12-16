@@ -1,0 +1,40 @@
+{
+  "stage": "source-attribution",
+  "effects": 31,
+  "files": [
+    {
+      "path": "lab-SOURCES.md",
+      "sha256": "351a81f0e706eaad3cf13ffa608bd364358687080d93a8bc32504ac6abb84f5b"
+    },
+    {
+      "path": "lab-THIRD_PARTY.md",
+      "sha256": "7c341a3c10fe58a0a90ee619e458955a53393982d1983456476fa00e166051af"
+    },
+    {
+      "path": "light-sources.json",
+      "sha256": "0154fa414c104be7164ae3be4f6826790395e3ff94039d15c6e565833c72d519"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "ffbdf7b0f462236915237a699228493ef0c3b1fa14731a25e0ddfea94ffe6823"
+    },
+    {
+      "path": "obs-shaderfilter-GPL-2.0.txt",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "SAL-filters-MIT.txt",
+      "sha256": "583a876ace731a5c82f2a945611f6e620f56c1f6b24d7605dabaf4132ddec758"
+    },
+    {
+      "path": "SmartDeNoise-BSD-2-Clause.txt",
+      "sha256": "6480c75d77eec432d9685bd557bb4267b897b83ece6c1ac6a829887a225a2115"
+    },
+    {
+      "path": "style-sources.json",
+      "sha256": "bc830afc80402ffceb9ce0bdc4faee6b576196fb6794eac7f7ea598b0ac5c5ec"
+    }
+  ],
+  "revision": "2026-12-16",
+  "sourceDirectory": "src/effects/lab"
+}

@@ -1,0 +1,16 @@
+{
+  "apiVersion": 1,
+  "id": "sal.led-panel",
+  "name": "LED 板",
+  "description": "把背景显示为 LED 点阵。开启「包含前景」后，板内也会显示人物等前景的实时画面，原人物继续正常显示。",
+  "fragment": "led-panel.frag",
+  "alpha": "modify",
+  "parameters": [
+    {"key":"foreground","label":"包含前景","min":0,"max":1,"default":0,"step":1,"boolean":true},
+    {"key":"pitch","label":"像素大小（像素）","min":2,"max":128,"default":10,"step":1},
+    {"key":"offset_x","label":"水平位置（像素）","min":-8192,"max":8192,"default":0,"step":0.1},
+    {"key":"offset_y","label":"垂直位置（像素）","min":-8192,"max":8192,"default":0,"step":0.1},
+    {"key":"scale","label":"缩放（%）","min":10,"max":400,"default":100,"step":0.1},
+    {"key":"brightness","label":"亮度（%）","min":0,"max":300,"default":100,"step":0.1}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "apiVersion": 1,
+  "id": "sal.heat-wave",
+  "name": "热浪扭曲",
+  "description": "连续横向波动模拟热空气折射，不增加随机白噪点。",
+  "fragment": "heat-wave.frag",
+  "alpha": "modify",
+  "parameters": [
+    {
+      "key": "amplitude",
+      "label": "波动幅度（像素）",
+      "min": 0,
+      "max": 40,
+      "default": 4,
+      "step": 0.01
+    },
+    {
+      "key": "wavelength",
+      "label": "波长（像素）",
+      "min": 2,
+      "max": 512,
+      "default": 64,
+      "step": 1
+    },
+    {
+      "key": "speed",
+      "label": "流动速度",
+      "min": 0,
+      "max": 10,
+      "default": 2,
+      "step": 0.01
+    }
+  ]
+}

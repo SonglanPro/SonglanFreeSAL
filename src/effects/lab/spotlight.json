@@ -1,0 +1,90 @@
+{
+  "apiVersion": 1,
+  "id": "sal.spotlight",
+  "name": "聚光灯",
+  "description": "圆形柔边聚光与环境光，位置可随宿主时间作小幅运动。",
+  "fragment": "spotlight.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {
+      "key": "center_x",
+      "label": "中心X（左到右）",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "center_y",
+      "label": "中心Y（上到下）",
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "step": 0.01
+    },
+    {
+      "key": "radius",
+      "label": "半径（相对短边）",
+      "min": 0.01,
+      "max": 1,
+      "default": 0.4,
+      "step": 0.01
+    },
+    {
+      "key": "softness",
+      "label": "柔边（相对短边）",
+      "min": 0.01,
+      "max": 1,
+      "default": 0.2,
+      "step": 0.01
+    },
+    {
+      "key": "ambient",
+      "label": "环境光",
+      "min": 0,
+      "max": 1,
+      "default": 0.3,
+      "step": 0.01
+    },
+    {
+      "key": "intensity",
+      "label": "灯光强度",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "speed",
+      "label": "运动速度（周期/秒）",
+      "min": 0,
+      "max": 2,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "red",
+      "label": "光色红（线性）",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "green",
+      "label": "光色绿（线性）",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "blue",
+      "label": "光色蓝（线性）",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    }
+  ]
+}

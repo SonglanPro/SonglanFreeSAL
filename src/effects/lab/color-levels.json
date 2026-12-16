@@ -1,0 +1,31 @@
+{
+ "apiVersion":1,
+ "id":"sal.color-levels",
+ "name":"色阶",
+ "description":"调整总通道与红、绿、蓝各自的输入和输出色阶，保留透明度。",
+ "fragment":"color-levels.frag",
+ "alpha":"preserve",
+ "parameters":[
+  {"key":"inputBlack","label":"输入黑场","min":0,"max":254,"default":0,"step":1},
+  {"key":"gamma","label":"灰场伽马","min":0.1,"max":10,"default":1,"step":0.01},
+  {"key":"inputWhite","label":"输入白场","min":1,"max":255,"default":255,"step":1},
+  {"key":"outputBlack","label":"输出黑场","min":0,"max":255,"default":0,"step":1},
+  {"key":"outputWhite","label":"输出白场","min":0,"max":255,"default":255,"step":1},
+  {"key":"curve","label":"色阶曲线","min":0,"max":1,"default":0,"step":1,"choiceLabels":["线性色阶","旧版显示色阶"]},
+  {"key":"redInputBlack","label":"输入黑场","min":0,"max":1,"default":0,"step":0.01},
+  {"key":"redInputWhite","label":"输入白场","min":0,"max":1,"default":1,"step":0.01},
+  {"key":"redGamma","label":"灰场伽马","min":0,"max":2,"default":1,"step":0.01},
+  {"key":"redOutputBlack","label":"输出黑场","min":0,"max":1,"default":0,"step":0.01},
+  {"key":"redOutputWhite","label":"输出白场","min":0,"max":1,"default":1,"step":0.01},
+  {"key":"greenInputBlack","label":"输入黑场","min":0,"max":1,"default":0,"step":0.01},
+  {"key":"greenInputWhite","label":"输入白场","min":0,"max":1,"default":1,"step":0.01},
+  {"key":"greenGamma","label":"灰场伽马","min":0,"max":2,"default":1,"step":0.01},
+  {"key":"greenOutputBlack","label":"输出黑场","min":0,"max":1,"default":0,"step":0.01},
+  {"key":"greenOutputWhite","label":"输出白场","min":0,"max":1,"default":1,"step":0.01},
+  {"key":"blueInputBlack","label":"输入黑场","min":0,"max":1,"default":0,"step":0.01},
+  {"key":"blueInputWhite","label":"输入白场","min":0,"max":1,"default":1,"step":0.01},
+  {"key":"blueGamma","label":"灰场伽马","min":0,"max":2,"default":1,"step":0.01},
+  {"key":"blueOutputBlack","label":"输出黑场","min":0,"max":1,"default":0,"step":0.01},
+  {"key":"blueOutputWhite","label":"输出白场","min":0,"max":1,"default":1,"step":0.01}
+ ]
+}

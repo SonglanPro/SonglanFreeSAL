@@ -1,0 +1,19 @@
+{
+ "apiVersion":1,"id":"sal.tyndall-rays","name":"丁达尔光","description":"从画外射入的动态尘雾光束，每束宽度、明暗、长度和摆动独立变化，照亮经过的画面区域。","fragment":"tyndall-rays.frag","alpha":"modify",
+ "parameters":[
+  {"key":"source_x","label":"光源 X","min":-2,"max":3,"step":0.0001,"default":0.147},
+  {"key":"source_y","label":"光源 Y","min":-2,"max":3,"step":0.0001,"default":-0.1273},
+  {"key":"target_x","label":"照射点 X","min":0,"max":1,"step":0.01,"default":0.58},
+  {"key":"target_y","label":"照射点 Y","min":0,"max":1,"step":0.01,"default":0.65},
+  {"key":"spread","label":"展开角度","min":5,"max":120,"step":1,"default":55},
+  {"key":"length","label":"照射长度","min":0.1,"max":6,"step":0.01,"default":3.4},
+  {"key":"haze","label":"尘雾浓度","min":0,"max":1,"step":0.01,"default":0.55},
+  {"key":"speed","label":"流动速度","min":0,"max":2,"step":0.01,"default":0.55},
+  {"key":"intensity","label":"光照强度","min":0,"max":4,"step":0.01,"default":1.4},
+  {"key":"opacity","label":"不透明度","min":0,"max":1,"step":0.01,"default":0.55},
+  {"key":"red","label":"光束颜色 红","min":0,"max":1,"step":0.01,"default":1},
+  {"key":"green","label":"光束颜色 绿","min":0,"max":1,"step":0.01,"default":0.91},
+  {"key":"blue","label":"光束颜色 蓝","min":0,"max":1,"step":0.01,"default":0.72},
+  {"key":"broad","label":"整束柔光","min":0,"max":1,"step":1,"default":0,"boolean":true}
+ ]
+}

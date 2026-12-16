@@ -1,0 +1,58 @@
+{
+  "apiVersion": 1,
+  "id": "sal.curated-ascii",
+  "name": "ASCII 文字拼画",
+  "description": "亮度映射为八级字符，格宽、原色与文字颜色可调，保留原透明轮廓。",
+  "fragment": "curated-ascii.frag",
+  "alpha": "preserve",
+  "parameters": [
+    {
+      "key": "size",
+      "label": "字符格宽（像素）",
+      "min": 4,
+      "max": 64,
+      "default": 12,
+      "step": 1
+    },
+    {
+      "key": "amount",
+      "label": "效果量",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "colorize",
+      "label": "保留原色",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "step": 0.01
+    },
+    {
+      "key": "red",
+      "label": "文字红",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "green",
+      "label": "文字绿",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    },
+    {
+      "key": "blue",
+      "label": "文字蓝",
+      "min": 0,
+      "max": 1,
+      "default": 1,
+      "step": 0.01
+    }
+  ]
+}
