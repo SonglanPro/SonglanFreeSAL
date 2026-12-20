@@ -279,7 +279,6 @@
         "adaptation"
       ]
     },
-    "credit": "SAL Filter Lab; algorithm sources in SELECTED-SOURCES.md",
-    "source": "https://github.com/pmndrs/postprocessing/tree/9cf03cff26615636a564d8bfddf765edb8917441/src/passes"
+    "credit": "SAL Filter Lab; algorithm sources in SELECTED-SOURCES.md"
   }
 }

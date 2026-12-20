@@ -49,9 +49,18 @@ vec4 glowFilter(int index,vec2 uv){
     return (center+horizontal+glowLevel(index,uv+vec2(0.0,t.y))+glowLevel(index,uv-vec2(0.0,t.y))+2.0*diagonals)*.125;
 }
 vec4 glowOverlay(vec2 uv){
+#ifdef SAL_GLOW_FILTER_OVERLAY
+    // The two passes share a texel grid. Preserve the former RGBA16F store.
+    vec4 filtered=glowFilter(0,uv);
+    vec3 light=vec3(unpackHalf2x16(packHalf2x16(filtered.rg)),unpackHalf2x16(packHalf2x16(filtered.ba)).x);
+    vec2 boundary=.5/IMG_SIZE(level0);
+    uv=clamp(uv,boundary,1.0-boundary);
+    if(radius>1.0)
+#else
     vec2 boundary=.5/IMG_SIZE(glow0);
     uv=clamp(uv,boundary,1.0-boundary);
     vec3 light=IMG_NORM_PIXEL(glow0,uv).rgb;
+#endif
     light+=IMG_NORM_PIXEL(glow1,uv).rgb*clamp(radius-1.0,0.0,1.0)+IMG_NORM_PIXEL(glow2,uv).rgb*clamp(radius-2.0,0.0,1.0)
         +IMG_NORM_PIXEL(glow3,uv).rgb*clamp(radius-3.0,0.0,1.0)+IMG_NORM_PIXEL(glow4,uv).rgb*clamp(radius-4.0,0.0,1.0)
         +IMG_NORM_PIXEL(glow5,uv).rgb*clamp(radius-5.0,0.0,1.0);
@@ -61,6 +70,18 @@ vec4 glowOverlay(vec2 uv){
     light=clamp(mix(vec3(dot(light,luminance)),light,1.0+saturation)*vec3(tint_r,tint_g,tint_b)*(1.0+intensity)*opacity,0.0,1.0);
     return vec4(light,max(max(light.r,light.g),light.b));
 }
+#ifdef SAL_GLOW_OVERLAY
+vec4 glowResult(vec4 color,vec2 uv){
+    // Keep the former FP16 output boundary before blending in linear premultiplied space.
+    color=vec4(unpackHalf2x16(packHalf2x16(color.rg)),unpackHalf2x16(packHalf2x16(color.ba)));
+    if(isfData[0].w<1.0){
+        vec4 original=IMG_NORM_PIXEL(inputImage,uv);
+        original.rgb*=original.a;
+        color=mix(original,color,isfData[0].w);
+    }
+    return color.a>0.0?vec4(color.rgb/color.a,color.a):vec4(0.0);
+}
+#endif
 void main(){
     vec2 uv=isf_FragNormCoord;
     if(PASSINDEX==0){gl_FragColor=glowSource(uv);return;}
@@ -75,6 +96,18 @@ void main(){
         }else gl_FragColor=glowFilter(index,uv);
         return;
     }
+#ifdef SAL_GLOW_OVERLAY
+    // Evaluate the nonlinear overlay at glow0 texel centers, before interpolation.
+    if(PASSINDEX==14){gl_FragColor=glowOverlay(uv);return;}
+    vec4 base=glowSource(uv);
+    ivec2 extent=ivec2(IMG_SIZE(glowOverlayImage));
+    vec2 location=uv*vec2(extent)-.5;
+    ivec2 q=ivec2(floor(location)),lo=clamp(q,ivec2(0),extent-1),hi=clamp(q+1,ivec2(0),extent-1);
+    vec2 f=fract(location);
+    vec4 light=mix(mix(texelFetch(glowOverlayImage,lo,0),texelFetch(glowOverlayImage,ivec2(hi.x,lo.y),0),f.x),
+                   mix(texelFetch(glowOverlayImage,ivec2(lo.x,hi.y),0),texelFetch(glowOverlayImage,hi,0),f.x),f.y);
+    gl_FragColor=glowResult(vec4(base.rgb+light.rgb,base.a+(1.0-base.a)*light.a),uv);
+#else
     vec4 base=glowSource(uv);
     if(opacity<=0.0){gl_FragColor=base;return;}
     vec2 glowSize=IMG_SIZE(glow0), location=uv*glowSize-.5;
@@ -82,4 +115,5 @@ void main(){
     vec4 light=mix(mix(glowOverlay(p),glowOverlay(p+vec2(t.x,0.0)),f.x),
                    mix(glowOverlay(p+vec2(0.0,t.y)),glowOverlay(p+t),f.x),f.y);
     gl_FragColor=vec4(base.rgb+light.rgb,base.a+(1.0-base.a)*light.a);
+#endif
 }

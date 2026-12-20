@@ -18,7 +18,7 @@ const disabledEffects:ReadonlySet<string>=new Set([
  'sal.turbulence','sal.weather',
  'sal.group-outline','sal.group-shadow','sal.group-rim',
  'sal.color-levels','sal.layer-color','sal.crop','sal.select-color','sal.reference-layer-blur','sal.iris-blur',
- 'sal.reference-flash','sal.shape-gradient',
+ 'sal.reference-flash','sal.shape-gradient','obsFxRecursion',
 ]);
 export const isDisabledEffect=(id:string)=>disabledEffects.has(id);
 // 其余已移除的界面项沿用原有渲染规则。

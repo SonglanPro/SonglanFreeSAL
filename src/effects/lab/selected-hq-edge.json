@@ -166,7 +166,6 @@
         "blue"
       ]
     },
-    "credit": "SAL Filter Lab; algorithm sources in SELECTED-SOURCES.md",
-    "source": "https://github.com/mrdoob/three.js/blob/c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594/examples/jsm/shaders/SobelOperatorShader.js"
+    "credit": "SAL Filter Lab; algorithm sources in SELECTED-SOURCES.md"
   }
 }

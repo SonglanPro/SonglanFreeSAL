@@ -76,13 +76,13 @@
     },
     {
       "path": "SELECTED-SOURCES.md",
-      "sha256": "60a6ce3c6d96016ccc56df991936b827cd7b3d231780271f0b75bba5b96f2a67"
+      "sha256": "9749ce808b75fdaa51bb12e9c8134d72555ea910ffca83215a92e9ad464fd7b8"
     },
     {
       "path": "catalog.json",
       "sha256": "f852cc6c6375a5d20612c9dcd34424cc1b722d5d21d32cd65ca73f5fb73040ee"
     }
   ],
-  "revision": "2026-12-16",
+  "revision": "2026-12-20",
   "sourceDirectory": "src/effects/lab"
 }

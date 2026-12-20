@@ -11,6 +11,7 @@ void main(){
         gl_FragColor=vec4(edge,0.0,0.0);
     }else if(PASSINDEX==1){
         vec2 edge=IMG_NORM_PIXEL(edges,p).rg;
+        if(edge.x==0.0&&edge.y==0.0){gl_FragColor=vec4(0.0);return;}
         vec2 positive=edge,negative=edge;
         vec2 lengthPositive=vec2(0.0),lengthNegative=vec2(0.0);
         for(int i=1;i<=8;i++){

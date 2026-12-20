@@ -25,4 +25,4 @@
 
 二维光圈取[Three.js](https://github.com/mrdoob/three.js/tree/c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594/examples/jsm/shaders)与postprocessing光圈gather/高光权重思想，加入多边形叶片与透明归一，是新二维组合；没有深度时不能产生按前后景分离的真实景深。
 
-边缘光参考Three Sobel算子与MIT标准ISF库的轮廓/柔光组织，梯度、柔光与Alpha合成为本轮独立组合。二维光照参考Three GodRays屏幕径向散射思想，使用亮部而不是虚构深度遮挡；没有法线/深度，不能进行三维重打光。粒子为本轮独立程序化光粒实现，使用固定种子与宿主时间，不读取墙钟或网络。
+边缘光参考 [Three.js Sobel 算子](https://github.com/mrdoob/three.js/blob/c8f537f860c8dc60cdb7f7b4e0ec68ebc3bdd594/examples/jsm/shaders/SobelOperatorShader.js)与MIT标准ISF库的轮廓/柔光组织，梯度、柔光与Alpha合成为本轮独立组合。二维光照参考Three GodRays屏幕径向散射思想，使用亮部而不是虚构深度遮挡；没有法线/深度，不能进行三维重打光。粒子为本轮独立程序化光粒实现，使用固定种子与宿主时间，不读取墙钟或网络。

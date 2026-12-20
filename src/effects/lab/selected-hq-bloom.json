@@ -398,7 +398,6 @@
         "filterColorHueRange"
       ]
     },
-    "credit": "Modified from pmndrs/postprocessing (Zlib), eight-level bloom with alpha-aware composition",
-    "source": "https://github.com/pmndrs/postprocessing"
+    "credit": "Modified from pmndrs/postprocessing (Zlib), eight-level bloom with alpha-aware composition"
   }
 }
